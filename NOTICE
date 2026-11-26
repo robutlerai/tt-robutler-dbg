@@ -1,0 +1,8 @@
+This project was started from the Tiny Tapeout analog template.
+
+  https://github.com/TinyTapeout/ttsky-analog-template at commit 301590bc02ffeabc2bb176489de9db0818a4b958
+  for shuttle ttsky26e (Tiny Tapeout SKY 26e, sky130A)
+  template licence: Apache-2.0 (see LICENSE)
+
+Written by REDA on the record reda.tt-shuttle/1 of ttsky26e. The files under test/, docs/ and .github/ are the template's own;
+info.yaml, src/project.v, gds/ and lef/ carry the project's fields.

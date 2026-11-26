@@ -1,0 +1,46 @@
+## How it works
+
+This tile holds test structures for the REDA chip design flow. Each structure is built by one step of the flow, so a measured
+fault points at the step that made it. Everything is read through a small SPI register file clocked by `clk`.
+
+- Ring oscillators: five rings of one cell type each (inv_1, inv_4, nand2_1, nor2_1, clkinv_4, 31 stages), four rings with
+  60 um of wire per stage on met1, met2, met3 and met4 plus an unloaded reference, two rings that copy the two slowest
+  register paths of a REDA-built digital design, a ring whose wires are forced through stacked vias on every metal, and a
+  65-stage ring on the separate island supply. One ring at a time drives a divider (16 x 2^k) to `uo[1]` and to a counter
+  that counts its edges over a window of `clk` cycles.
+- A 16-bit LFSR and signature register (MISR) for an at-speed check of the synthesised logic.
+- A scan chain through all of the control logic (`ui[3]`, `ui[4]`, `uo[2]`, with `ui[5]` high), on a REDA-built clock tree.
+- Via chains of 200 cuts each (licon on poly with mcon, via, via2, via3) with digital continuity flags on `uio[0..3]` and
+  four-wire (Kelvin) access through `ua[0]` and `ua[1]`.
+- An antenna pair: two identical nfets, one with its gate on a long met3 line close to the antenna limit, one on a short line.
+- Two minimum-space met1/met2 combs with a short flag and Kelvin leakage access.
+- A supply island on `ua[2]` with a 64-flop chain and an inverter chain at full placement density.
+- Supply taps at the tile centre and edge, and a 4-step load bank, for IR drop through the probe pin `ua[5]`.
+- A first-order delta-sigma modulator built from copies of the blocks of the modulator in tt_um_robutler_dsm on this
+  shuttle (clock generator, bias, references, decoder, comparator, input selector) and an integrator replica.
+  The integrator replica uses the same circuit, capacitor ratios, layout generator, device cells, router and extraction as
+  the modulator in tt_um_robutler_dsm on this shuttle, so it shares their systematic errors; it is a separate layout with
+  half-size capacitors.
+  Its bitstream is on `uo[3]`, its sampling phase on `uo[4]` and the comparator's latch output on `uo[5]`.
+- `uo[7]` toggles at `clk` / 256 with no other dependency, and `uo[6]` echoes `ui[7]` through one buffer.
+
+SPI: mode 0, 24-bit frames (write bit, 7 address bits, 16 data bits), SCK at most `clk` / 8, reply in the next frame.
+The first read after reset returns the ID 0xDB01.
+
+Expected values for the test structures: expected.json, sha256 `527fc5deae4dab6550b1041ae0687444a1804d48538d8bb63ee182c7c1d9a7c6`.
+
+## How to test
+
+Drive `clk` at 1.024 MHz and hold `rst_n` low for 3 cycles. Check `uo[7]` (`clk` / 256) and that `uo[6]` follows `ui[7]`.
+Read the ID over SPI, write and read back the scratch register (0x0A). For a ring: write its index and divider to CTRL
+(0x01), write a window to GATE (0x02), set the start bit, wait for done in STATUS (0x09) and read COUNT (0x03);
+f = COUNT x 16 x 2^k x f_clk / GATE. For a signature: write MISR_SEED (0x04) and MISR_LEN (0x05), set the run bit in CTRL,
+read MISR_SIG (0x06). For a Kelvin measurement: select the structure in MODE (0x08), force current on `ua[0]`, sense on
+`ua[1]` and on `ua[5]` with PROBE (0x07) set to the low node. For the island: source 1.8 V on `ua[2]` with a 4 mA limit
+before setting `ui[6]` and the island enable bit. For the modulator: set power up in CTRL2 (0x0B), apply 0.75 V to 1.05 V on
+`ua[3]` and record `uo[3]` on the edges of `uo[4]`.
+
+## External hardware
+
+A source-measure unit with two channels (Kelvin force and sense, and the island supply), and the demo board's
+microcontroller for SPI and the counters.

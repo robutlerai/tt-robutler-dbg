@@ -44,3 +44,24 @@ before setting `ui[6]` and the island enable bit. For the modulator: set power u
 
 A source-measure unit with two channels (Kelvin force and sense, and the island supply), and the demo board's
 microcontroller for SPI and the counters.
+
+## Results
+
+Designed with REDA on Robutler (https://robutler.ai). Layout, routing, extraction and sign-off below are REDA's, on sky130A,
+except the Tiny Tapeout precheck, which is Tiny Tapeout's own.
+
+| Check | Result |
+|---|---|
+| Tiny Tapeout precheck (tt-support-tools 21568ef7, and the GitHub action) | pass: 17 checks, 0 failures, 0 errors; Magic full DRC count 0 |
+| DRC | 0 findings, with certificate replay accepted (445 of 456 rules judged) |
+| LVS | match, certificate accepted: 18,796 layout devices, 9,617 nets, including the island supply |
+| Antenna | 0 violations; the antenna-pair witness sits at about 92 % of the limit by design |
+| Static timing of the two digital blocks (core and supply island), with signal integrity | met at ss, tt and ff; worst hold +16.3 ps (core) and +12.1 ps (island), both at ff |
+| Gate-level simulation of the digital blocks with extracted delays (SDF) | cocotb 8 of 8 tests pass at tt, ss and ff |
+| RTL simulation | cocotb 9 of 9 tests pass |
+| Delta-sigma modulator, post-layout (tt, capacitance extraction) | bit density 0.660 at 1.05 V and 0.340 at 0.75 V input, equal to the schematic; clean start on the supply ramp |
+
+The analog top is checked by LVS and the post-layout modulator simulation, not by gate-level simulation. Extraction is
+capacitance only, so timing and modulator results do not include wire resistance. The ss side of the probe-voltage bands is
+not judged, and the supply taps (PROBE 10 to 13) have no expected value. The expected values for the other structures are in
+expected.json (sha256 above).

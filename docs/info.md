@@ -65,3 +65,45 @@ The analog top is checked by LVS and the post-layout modulator simulation, not b
 capacitance only, so timing and modulator results do not include wire resistance. The ss side of the probe-voltage bands is
 not judged, and the supply taps (PROBE 10 to 13) have no expected value. The expected values for the other structures are in
 expected.json (sha256 above).
+
+## Figures
+
+![block diagram](images/block-diagram.svg)
+
+*Block diagram of the tile, drawn from this datasheet.*
+
+![modulator loop](images/modulator-loop.svg)
+
+*The first-order delta-sigma modulator as wired on the tile: comparator input INP on O1N and INN on O1P.*
+
+![sch integrator](images/sch-integrator.svg)
+
+*Switched-capacitor integrator, positive half, drawn from the integrator's SPICE netlist (device sizes and capacitor units as in the netlist).*
+
+![sch kelvin](images/sch-kelvin.svg)
+
+*One Kelvin-switched structure (a 200-cut via chain), drawn from the Kelvin switch netlist. The antenna pair and the combs use the same switch cell.*
+
+![sch probe mux](images/sch-probe-mux.svg)
+
+*One channel of the 15-channel probe multiplexer, from its netlist.*
+
+![sch load bank](images/sch-load-bank.svg)
+
+*Load bank for the IR-drop probes, from its netlist.*
+
+![island](images/island.svg)
+
+*Supply island: a digital block on its own supply, ua[2].*
+
+![modulator bitstreams](images/modulator-bitstreams.svg)
+
+*Modulator bitstreams from SPICE (ngspice 45), sky130 tt models, 27 C, 1.8 V, 1.024 MHz clock. Post-layout runs use the extracted netlist (capacitance only, no wire resistance); schematic runs are shown for comparison. Bit density from clock 12: 0.660 at 1.05 V and 0.340 at 0.75 V in both; 0.655 with the supply ramp at start-up.*
+
+![modulator density](images/modulator-density.svg)
+
+*Bit density against the ua[3] input, same runs and conditions, with the first-order line for a full scale of plus or minus VDD/4 around VCM = 0.9 V.*
+
+![layout](images/layout.png)
+
+*Layout of the 2x2 tile (334.88 x 225.76 um), all layers, rendered with KLayout from gds/tt_um_robutler_dbg.gds.*

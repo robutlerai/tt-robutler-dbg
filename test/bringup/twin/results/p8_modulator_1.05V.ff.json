@@ -1,0 +1,126 @@
+{
+ "program": "p8_modulator",
+ "corner": "ff",
+ "options": {
+  "ua3_V": 1.05,
+  "bits": 47,
+  "skip": 12,
+  "tag": "1.05V"
+ },
+ "pass": true,
+ "rows": [
+  {
+   "name": "modulator.power_up",
+   "value": "0x0020",
+   "expect": "0x0020",
+   "ok": true,
+   "unit": "code"
+  },
+  {
+   "name": "modulator.density.1.05V",
+   "value": 0.6596,
+   "expect": [
+    0.617,
+    0.717
+   ],
+   "ok": true,
+   "unit": "ratio",
+   "bits": 47,
+   "ones": 31
+  }
+ ],
+ "ops": [
+  [
+   "stimulus",
+   [
+    "replica_bits",
+    1.05
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    11,
+    32
+   ],
+   32
+  ],
+  [
+   "capture",
+   [
+    59
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1
+   ]
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ]
+ ],
+ "conditions": "gate-level netlists of the layout, ff SDF (cell delays; interconnect delays of at most 23 ps left out), Icarus Verilog, clk 1.024 MHz, SPI at clk / 8"
+}

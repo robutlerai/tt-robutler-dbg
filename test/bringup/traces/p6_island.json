@@ -1,0 +1,202 @@
+{
+ "program": "p6_island",
+ "corner": "tt",
+ "options": {},
+ "pass": true,
+ "rows": [
+  {
+   "name": "island.gated_with_ui6_low",
+   "value": 0,
+   "expect": 0,
+   "ok": true,
+   "unit": "flag"
+  },
+  {
+   "name": "island.active",
+   "value": 1,
+   "expect": 1,
+   "ok": true,
+   "unit": "flag"
+  },
+  {
+   "name": "island.chain_passes_1",
+   "value": 1,
+   "expect": 1,
+   "ok": true,
+   "unit": "bit"
+  },
+  {
+   "name": "island.chain_passes_0",
+   "value": 0,
+   "expect": 0,
+   "ok": true,
+   "unit": "bit"
+  },
+  {
+   "name": "island.chain_into_misr",
+   "value": "0xF905",
+   "expect": "0xF905",
+   "ok": true,
+   "unit": "code"
+  }
+ ],
+ "ops": [
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    200
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   0
+  ],
+  [
+   "ui",
+   [
+    6,
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   896
+  ],
+  [
+   "uio",
+   [],
+   64
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   768
+  ],
+  [
+   "wr",
+   [
+    11,
+    1280
+   ],
+   1280
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    4,
+    24301
+   ],
+   24301
+  ],
+  [
+   "wr",
+   [
+    5,
+    500
+   ],
+   500
+  ],
+  [
+   "wr",
+   [
+    1,
+    49152
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    510
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    6
+   ],
+   63749
+  ],
+  [
+   "ui",
+   [
+    6,
+    0
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ]
+ ],
+ "conditions": "gate-level netlists of the layout, tt SDF (cell delays; interconnect delays of at most 23 ps left out), Icarus Verilog, clk 1.024 MHz, SPI at clk / 8"
+}

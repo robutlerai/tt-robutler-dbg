@@ -1,0 +1,267 @@
+{
+ "program": "p5_chains_combs_antenna",
+ "corner": "tt",
+ "options": {},
+ "pass": true,
+ "rows": [
+  {
+   "name": "chains.level1",
+   "value": "0xF",
+   "expect": "0xF",
+   "ok": true,
+   "unit": "flags",
+   "uio": 15
+  },
+  {
+   "name": "chains.level0",
+   "value": "0x0",
+   "expect": "0x0",
+   "ok": true,
+   "unit": "flags",
+   "uio": 0
+  },
+  {
+   "name": "chains.open_via2_flagged",
+   "value": "0xB",
+   "expect": "0xB",
+   "ok": true,
+   "unit": "flags",
+   "sim_only": true
+  },
+  {
+   "name": "combs.no_short",
+   "value": 0,
+   "expect": 0,
+   "ok": true,
+   "unit": "flags"
+  },
+  {
+   "name": "combs.short_flagged",
+   "value": 2,
+   "expect": 2,
+   "ok": true,
+   "unit": "flags",
+   "sim_only": true
+  },
+  {
+   "name": "antenna.A_long_gate_line.select",
+   "value": "0x0015",
+   "expect": "0x0015",
+   "ok": true,
+   "unit": "code",
+   "dut_en": 16,
+   "ant_gate_en": 1
+  },
+  {
+   "name": "antenna.B_short_gate_line.select",
+   "value": "0x0016",
+   "expect": "0x0016",
+   "ok": true,
+   "unit": "code",
+   "dut_en": 32,
+   "ant_gate_en": 1
+  }
+ ],
+ "ops": [
+  [
+   "wr",
+   [
+    8,
+    224
+   ],
+   224
+  ],
+  [
+   "wait",
+   [
+    4
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   15
+  ],
+  [
+   "uio",
+   [],
+   15
+  ],
+  [
+   "wr",
+   [
+    8,
+    96
+   ],
+   96
+  ],
+  [
+   "wait",
+   [
+    4
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   0
+  ],
+  [
+   "uio",
+   [],
+   0
+  ],
+  [
+   "stimulus",
+   [
+    "chain_open",
+    4
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    224
+   ],
+   224
+  ],
+  [
+   "wait",
+   [
+    4
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   11
+  ],
+  [
+   "stimulus",
+   [
+    "chain_open",
+    0
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   0
+  ],
+  [
+   "uio",
+   [],
+   0
+  ],
+  [
+   "stimulus",
+   [
+    "comb_short",
+    2
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    4
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   32
+  ],
+  [
+   "uio",
+   [],
+   16
+  ],
+  [
+   "stimulus",
+   [
+    "comb_short",
+    0
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    21
+   ],
+   21
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   16
+  ],
+  [
+   "peek",
+   [
+    "ant_gate_en"
+   ],
+   1
+  ],
+  [
+   "wr",
+   [
+    8,
+    22
+   ],
+   22
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   32
+  ],
+  [
+   "peek",
+   [
+    "ant_gate_en"
+   ],
+   1
+  ],
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ]
+ ],
+ "conditions": "gate-level netlists of the layout, tt SDF (cell delays; interconnect delays of at most 23 ps left out), Icarus Verilog, clk 1.024 MHz, SPI at clk / 8"
+}

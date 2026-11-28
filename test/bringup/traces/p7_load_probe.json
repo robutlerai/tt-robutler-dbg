@@ -1,0 +1,902 @@
+{
+ "program": "p7_load_probe",
+ "corner": "tt",
+ "options": {},
+ "pass": true,
+ "rows": [
+  {
+   "name": "probe.0",
+   "value": 0,
+   "expect": 0,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 0
+  },
+  {
+   "name": "probe.1",
+   "value": 1,
+   "expect": 1,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 1
+  },
+  {
+   "name": "probe.2",
+   "value": 2,
+   "expect": 2,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 2
+  },
+  {
+   "name": "probe.3",
+   "value": 3,
+   "expect": 3,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 4
+  },
+  {
+   "name": "probe.4",
+   "value": 4,
+   "expect": 4,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 8
+  },
+  {
+   "name": "probe.5",
+   "value": 5,
+   "expect": 5,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 16
+  },
+  {
+   "name": "probe.6",
+   "value": 6,
+   "expect": 6,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 32
+  },
+  {
+   "name": "probe.7",
+   "value": 7,
+   "expect": 7,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 64
+  },
+  {
+   "name": "probe.8",
+   "value": 8,
+   "expect": 8,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 128
+  },
+  {
+   "name": "probe.9",
+   "value": 9,
+   "expect": 9,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 256
+  },
+  {
+   "name": "probe.10",
+   "value": 10,
+   "expect": 10,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 512
+  },
+  {
+   "name": "probe.11",
+   "value": 11,
+   "expect": 11,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 1024
+  },
+  {
+   "name": "probe.12",
+   "value": 12,
+   "expect": 12,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 2048
+  },
+  {
+   "name": "probe.13",
+   "value": 13,
+   "expect": 13,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 4096
+  },
+  {
+   "name": "probe.14",
+   "value": 14,
+   "expect": 14,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 8192
+  },
+  {
+   "name": "probe.15",
+   "value": 15,
+   "expect": 15,
+   "ok": true,
+   "unit": "code",
+   "probe_en": 16384
+  },
+  {
+   "name": "irdrop.tap10.steps0",
+   "value": "0x0000",
+   "expect": "0x0000",
+   "ok": true,
+   "unit": "code",
+   "load_en": 0
+  },
+  {
+   "name": "irdrop.tap10.steps1",
+   "value": "0x0001",
+   "expect": "0x0001",
+   "ok": true,
+   "unit": "code",
+   "load_en": 1
+  },
+  {
+   "name": "irdrop.tap10.steps2",
+   "value": "0x0003",
+   "expect": "0x0003",
+   "ok": true,
+   "unit": "code",
+   "load_en": 3
+  },
+  {
+   "name": "irdrop.tap10.steps3",
+   "value": "0x0007",
+   "expect": "0x0007",
+   "ok": true,
+   "unit": "code",
+   "load_en": 7
+  },
+  {
+   "name": "irdrop.tap10.steps4",
+   "value": "0x000F",
+   "expect": "0x000F",
+   "ok": true,
+   "unit": "code",
+   "load_en": 15
+  },
+  {
+   "name": "irdrop.tap11.steps0",
+   "value": "0x0000",
+   "expect": "0x0000",
+   "ok": true,
+   "unit": "code",
+   "load_en": 0
+  },
+  {
+   "name": "irdrop.tap11.steps1",
+   "value": "0x0001",
+   "expect": "0x0001",
+   "ok": true,
+   "unit": "code",
+   "load_en": 1
+  },
+  {
+   "name": "irdrop.tap11.steps2",
+   "value": "0x0003",
+   "expect": "0x0003",
+   "ok": true,
+   "unit": "code",
+   "load_en": 3
+  },
+  {
+   "name": "irdrop.tap11.steps3",
+   "value": "0x0007",
+   "expect": "0x0007",
+   "ok": true,
+   "unit": "code",
+   "load_en": 7
+  },
+  {
+   "name": "irdrop.tap11.steps4",
+   "value": "0x000F",
+   "expect": "0x000F",
+   "ok": true,
+   "unit": "code",
+   "load_en": 15
+  },
+  {
+   "name": "irdrop.tap12.steps0",
+   "value": "0x0000",
+   "expect": "0x0000",
+   "ok": true,
+   "unit": "code",
+   "load_en": 0
+  },
+  {
+   "name": "irdrop.tap12.steps1",
+   "value": "0x0001",
+   "expect": "0x0001",
+   "ok": true,
+   "unit": "code",
+   "load_en": 1
+  },
+  {
+   "name": "irdrop.tap12.steps2",
+   "value": "0x0003",
+   "expect": "0x0003",
+   "ok": true,
+   "unit": "code",
+   "load_en": 3
+  },
+  {
+   "name": "irdrop.tap12.steps3",
+   "value": "0x0007",
+   "expect": "0x0007",
+   "ok": true,
+   "unit": "code",
+   "load_en": 7
+  },
+  {
+   "name": "irdrop.tap12.steps4",
+   "value": "0x000F",
+   "expect": "0x000F",
+   "ok": true,
+   "unit": "code",
+   "load_en": 15
+  },
+  {
+   "name": "irdrop.tap13.steps0",
+   "value": "0x0000",
+   "expect": "0x0000",
+   "ok": true,
+   "unit": "code",
+   "load_en": 0
+  },
+  {
+   "name": "irdrop.tap13.steps1",
+   "value": "0x0001",
+   "expect": "0x0001",
+   "ok": true,
+   "unit": "code",
+   "load_en": 1
+  },
+  {
+   "name": "irdrop.tap13.steps2",
+   "value": "0x0003",
+   "expect": "0x0003",
+   "ok": true,
+   "unit": "code",
+   "load_en": 3
+  },
+  {
+   "name": "irdrop.tap13.steps3",
+   "value": "0x0007",
+   "expect": "0x0007",
+   "ok": true,
+   "unit": "code",
+   "load_en": 7
+  },
+  {
+   "name": "irdrop.tap13.steps4",
+   "value": "0x000F",
+   "expect": "0x000F",
+   "ok": true,
+   "unit": "code",
+   "load_en": 15
+  },
+  {
+   "name": "probe.off",
+   "value": 0,
+   "expect": 0,
+   "ok": true,
+   "unit": "code",
+   "sim_only": true
+  }
+ ],
+ "ops": [
+  [
+   "wr",
+   [
+    7,
+    0
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    7,
+    1
+   ],
+   1
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   1
+  ],
+  [
+   "wr",
+   [
+    7,
+    2
+   ],
+   2
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   2
+  ],
+  [
+   "wr",
+   [
+    7,
+    3
+   ],
+   3
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   4
+  ],
+  [
+   "wr",
+   [
+    7,
+    4
+   ],
+   4
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   8
+  ],
+  [
+   "wr",
+   [
+    7,
+    5
+   ],
+   5
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   16
+  ],
+  [
+   "wr",
+   [
+    7,
+    6
+   ],
+   6
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   32
+  ],
+  [
+   "wr",
+   [
+    7,
+    7
+   ],
+   7
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   64
+  ],
+  [
+   "wr",
+   [
+    7,
+    8
+   ],
+   8
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   128
+  ],
+  [
+   "wr",
+   [
+    7,
+    9
+   ],
+   9
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    7,
+    10
+   ],
+   10
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   512
+  ],
+  [
+   "wr",
+   [
+    7,
+    11
+   ],
+   11
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    7,
+    12
+   ],
+   12
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   2048
+  ],
+  [
+   "wr",
+   [
+    7,
+    13
+   ],
+   13
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   4096
+  ],
+  [
+   "wr",
+   [
+    7,
+    14
+   ],
+   14
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   8192
+  ],
+  [
+   "wr",
+   [
+    7,
+    15
+   ],
+   15
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   16384
+  ],
+  [
+   "wr",
+   [
+    7,
+    10
+   ],
+   10
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    11,
+    1
+   ],
+   1
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   1
+  ],
+  [
+   "wr",
+   [
+    11,
+    3
+   ],
+   3
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   3
+  ],
+  [
+   "wr",
+   [
+    11,
+    7
+   ],
+   7
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   7
+  ],
+  [
+   "wr",
+   [
+    11,
+    15
+   ],
+   15
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   15
+  ],
+  [
+   "wr",
+   [
+    7,
+    11
+   ],
+   11
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    11,
+    1
+   ],
+   1
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   1
+  ],
+  [
+   "wr",
+   [
+    11,
+    3
+   ],
+   3
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   3
+  ],
+  [
+   "wr",
+   [
+    11,
+    7
+   ],
+   7
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   7
+  ],
+  [
+   "wr",
+   [
+    11,
+    15
+   ],
+   15
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   15
+  ],
+  [
+   "wr",
+   [
+    7,
+    12
+   ],
+   12
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    11,
+    1
+   ],
+   1
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   1
+  ],
+  [
+   "wr",
+   [
+    11,
+    3
+   ],
+   3
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   3
+  ],
+  [
+   "wr",
+   [
+    11,
+    7
+   ],
+   7
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   7
+  ],
+  [
+   "wr",
+   [
+    11,
+    15
+   ],
+   15
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   15
+  ],
+  [
+   "wr",
+   [
+    7,
+    13
+   ],
+   13
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    11,
+    1
+   ],
+   1
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   1
+  ],
+  [
+   "wr",
+   [
+    11,
+    3
+   ],
+   3
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   3
+  ],
+  [
+   "wr",
+   [
+    11,
+    7
+   ],
+   7
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   7
+  ],
+  [
+   "wr",
+   [
+    11,
+    15
+   ],
+   15
+  ],
+  [
+   "peek",
+   [
+    "load_en"
+   ],
+   15
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    7,
+    0
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   0
+  ]
+ ],
+ "conditions": "gate-level netlists of the layout, tt SDF (cell delays; interconnect delays of at most 23 ps left out), Icarus Verilog, clk 1.024 MHz, SPI at clk / 8"
+}

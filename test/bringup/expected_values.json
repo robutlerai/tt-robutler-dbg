@@ -1,0 +1,314 @@
+{
+ "format": "tt_um_robutler_dbg.expected/1",
+ "what": "the numbers the bring-up programs judge against. Ring frequencies: static timing of the extracted layout, band = ss 100 C 1.60 V .. ff -40 C 1.95 V, point = tt 25 C 1.80 V, at f_clk 1.024 MHz. Modulator densities: post-layout transient simulation (ngspice, sky130 tt models, 27 C, 1.80 V, capacitance-only extraction, 1.024 MHz clock), band = first-order theory +- 0.05. MISR rows: the bit-exact model (tt_d_model.py). These are simulation and model values, not silicon.",
+ "f_clk_Hz": 1024000,
+ "id": "0xDB01",
+ "scan_chain_flops": 192,
+ "heartbeat_clk_per_rise": 256,
+ "rings": {
+  "1": {
+   "name": "inv_1",
+   "stages": 31,
+   "div_k": 8,
+   "f_MHz_tt": 442.69,
+   "f_MHz_band": [
+    251.8,
+    656.18
+   ],
+   "count_tt_gate65535": 6917,
+   "count_band_gate65535": [
+    3934,
+    10253
+   ]
+  },
+  "10": {
+   "name": "wire_m4",
+   "stages": 15,
+   "div_k": 8,
+   "f_MHz_tt": 430.61,
+   "f_MHz_band": [
+    236.96,
+    630.82
+   ],
+   "count_tt_gate65535": 6728,
+   "count_band_gate65535": [
+    3702,
+    9856
+   ]
+  },
+  "11": {
+   "name": "path_replica_1",
+   "stages": 16,
+   "div_k": 7,
+   "f_MHz_tt": 229.44,
+   "f_MHz_band": [
+    114.49,
+    368.24
+   ],
+   "count_tt_gate65535": 7170,
+   "count_band_gate65535": [
+    3578,
+    11507
+   ]
+  },
+  "12": {
+   "name": "path_replica_2",
+   "stages": 15,
+   "div_k": 7,
+   "f_MHz_tt": 295.51,
+   "f_MHz_band": [
+    149.08,
+    492.25
+   ],
+   "count_tt_gate65535": 9235,
+   "count_band_gate65535": [
+    4659,
+    15383
+   ]
+  },
+  "13": {
+   "name": "routing_stress",
+   "stages": 15,
+   "div_k": 9,
+   "f_MHz_tt": 732.32,
+   "f_MHz_band": [
+    399.12,
+    1082.57
+   ],
+   "count_tt_gate65535": 5721,
+   "count_band_gate65535": [
+    3118,
+    8457
+   ]
+  },
+  "14": {
+   "name": "routed_inv4_a",
+   "stages": 15,
+   "div_k": 9,
+   "f_MHz_tt": 863.18,
+   "f_MHz_band": [
+    482.55,
+    1261.32
+   ],
+   "count_tt_gate65535": 6743,
+   "count_band_gate65535": [
+    3770,
+    9854
+   ]
+  },
+  "15": {
+   "name": "routed_inv4_b",
+   "stages": 15,
+   "div_k": 9,
+   "f_MHz_tt": 860.42,
+   "f_MHz_band": [
+    480.66,
+    1257.91
+   ],
+   "count_tt_gate65535": 6722,
+   "count_band_gate65535": [
+    3755,
+    9827
+   ]
+  },
+  "16": {
+   "name": "island_inverter_ring",
+   "stages": 65,
+   "div_k": 7,
+   "f_MHz_tt": 216.41,
+   "f_MHz_band": [
+    123.75,
+    320.01
+   ],
+   "count_tt_gate65535": 6763,
+   "count_band_gate65535": [
+    3867,
+    10000
+   ]
+  },
+  "2": {
+   "name": "inv_4",
+   "stages": 31,
+   "div_k": 8,
+   "f_MHz_tt": 435.3,
+   "f_MHz_band": [
+    244.77,
+    635.11
+   ],
+   "count_tt_gate65535": 6801,
+   "count_band_gate65535": [
+    3825,
+    9923
+   ]
+  },
+  "3": {
+   "name": "nand2_1",
+   "stages": 31,
+   "div_k": 7,
+   "f_MHz_tt": 328.79,
+   "f_MHz_band": [
+    163.47,
+    514.88
+   ],
+   "count_tt_gate65535": 10275,
+   "count_band_gate65535": [
+    5108,
+    16090
+   ]
+  },
+  "4": {
+   "name": "nor2_1",
+   "stages": 31,
+   "div_k": 7,
+   "f_MHz_tt": 221.06,
+   "f_MHz_band": [
+    118.52,
+    340.74
+   ],
+   "count_tt_gate65535": 6908,
+   "count_band_gate65535": [
+    3704,
+    10648
+   ]
+  },
+  "5": {
+   "name": "clkinv_4",
+   "stages": 31,
+   "div_k": 8,
+   "f_MHz_tt": 380.17,
+   "f_MHz_band": [
+    212.5,
+    553.56
+   ],
+   "count_tt_gate65535": 5940,
+   "count_band_gate65535": [
+    3320,
+    8649
+   ]
+  },
+  "6": {
+   "name": "wire_ref",
+   "stages": 15,
+   "div_k": 9,
+   "f_MHz_tt": 865.18,
+   "f_MHz_band": [
+    483.28,
+    1265.72
+   ],
+   "count_tt_gate65535": 6759,
+   "count_band_gate65535": [
+    3776,
+    9888
+   ]
+  },
+  "7": {
+   "name": "wire_m1",
+   "stages": 15,
+   "div_k": 8,
+   "f_MHz_tt": 571.2,
+   "f_MHz_band": [
+    323.58,
+    836.91
+   ],
+   "count_tt_gate65535": 8925,
+   "count_band_gate65535": [
+    5056,
+    13076
+   ]
+  },
+  "8": {
+   "name": "wire_m2",
+   "stages": 15,
+   "div_k": 9,
+   "f_MHz_tt": 845.25,
+   "f_MHz_band": [
+    471.79,
+    1238.36
+   ],
+   "count_tt_gate65535": 6603,
+   "count_band_gate65535": [
+    3686,
+    9675
+   ]
+  },
+  "9": {
+   "name": "wire_m3",
+   "stages": 15,
+   "div_k": 8,
+   "f_MHz_tt": 537.78,
+   "f_MHz_band": [
+    301.51,
+    781.44
+   ],
+   "count_tt_gate65535": 8403,
+   "count_band_gate65535": [
+    4711,
+    12210
+   ]
+  }
+ },
+ "misr": [
+  {
+   "length": 1,
+   "lfsr_final": "0x0002",
+   "seed": "0x0001",
+   "signature": "0x9E32"
+  },
+  {
+   "length": 64,
+   "lfsr_final": "0x13D3",
+   "seed": "0x0001",
+   "signature": "0x9E0E"
+  },
+  {
+   "length": 257,
+   "lfsr_final": "0x24FB",
+   "seed": "0xBEEF",
+   "signature": "0x14B8"
+  },
+  {
+   "length": 1000,
+   "lfsr_final": "0x7D7B",
+   "seed": "0x1234",
+   "signature": "0x347A"
+  },
+  {
+   "length": 33,
+   "lfsr_final": "0x0000",
+   "seed": "0x0000",
+   "signature": "0x92C8"
+  },
+  {
+   "length": 4096,
+   "lfsr_final": "0x149B",
+   "seed": "0xFFFF",
+   "signature": "0xBA33"
+  },
+  {
+   "length": 65535,
+   "lfsr_final": "0xACE1",
+   "seed": "0xACE1",
+   "signature": "0x0000"
+  }
+ ],
+ "modulator": [
+  {
+   "ua3_V": 1.05,
+   "density_band": [
+    0.617,
+    0.717
+   ],
+   "density_post_layout": 0.66,
+   "density_schematic": 0.66
+  },
+  {
+   "ua3_V": 0.75,
+   "density_band": [
+    0.283,
+    0.383
+   ],
+   "density_post_layout": 0.34,
+   "density_schematic": 0.34
+  }
+ ]
+}

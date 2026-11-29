@@ -1,0 +1,3739 @@
+{
+ "program": "p10_charplan",
+ "corner": "ff",
+ "options": {
+  "corner": "ff"
+ },
+ "pass": true,
+ "rows": [
+  {
+   "name": "charplan.via.licon_mcon.path",
+   "value": "0x01/0x2000",
+   "expect": "0x01/0x2000",
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "via_chains",
+   "mode": 1,
+   "probe": 14
+  },
+  {
+   "name": "charplan.via.licon_mcon.R",
+   "value": 39686.3,
+   "expect": [
+    20411.3,
+    57654.6
+   ],
+   "ok": true,
+   "unit": "ohm",
+   "step": "via_chains",
+   "mode": 1,
+   "probe": 14,
+   "pins": "ua0 force, ua1 sense",
+   "plan_point_ohm": 39686.3
+  },
+  {
+   "name": "charplan.via.via.path",
+   "value": "0x02/0x2000",
+   "expect": "0x02/0x2000",
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "via_chains",
+   "mode": 2,
+   "probe": 14
+  },
+  {
+   "name": "charplan.via.via.R",
+   "value": 1231.7,
+   "expect": [
+    884.9,
+    3020.1
+   ],
+   "ok": true,
+   "unit": "ohm",
+   "step": "via_chains",
+   "mode": 2,
+   "probe": 14,
+   "pins": "ua0 force, ua1 sense",
+   "plan_point_ohm": 1231.7
+  },
+  {
+   "name": "charplan.res.R3_poly.path",
+   "value": "0x04/0x2000",
+   "expect": "0x04/0x2000",
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "resistors",
+   "mode": 3,
+   "probe": 14
+  },
+  {
+   "name": "charplan.res.R3_poly.R",
+   "value": 6860.0,
+   "expect": [
+    4990.6,
+    8832.2
+   ],
+   "ok": true,
+   "unit": "ohm",
+   "step": "resistors",
+   "mode": 3,
+   "probe": 14,
+   "pins": "ua0 force 0.0001 A, ua1 sense minus PROBE 14",
+   "nominal_ohm": 6860.0,
+   "note": "replaces via chain via2 in this revision"
+  },
+  {
+   "name": "charplan.via.via2.R",
+   "value": "replaced by resistor R3_poly",
+   "expect": null,
+   "ok": null,
+   "unit": "",
+   "step": "via_chains",
+   "mode": 3
+  },
+  {
+   "name": "charplan.res.R4_nwell.path",
+   "value": "0x08/0x2000",
+   "expect": "0x08/0x2000",
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "resistors",
+   "mode": 4,
+   "probe": 14
+  },
+  {
+   "name": "charplan.res.R4_nwell.R",
+   "value": 74600.0,
+   "expect": [
+    54800,
+    95800
+   ],
+   "ok": true,
+   "unit": "ohm",
+   "step": "resistors",
+   "mode": 4,
+   "probe": 14,
+   "pins": "ua0 force 1e-06 A, ua1 sense minus PROBE 14",
+   "nominal_ohm": 74600,
+   "note": "replaces via chain via3 in this revision"
+  },
+  {
+   "name": "charplan.res.R4_nwell.R_at_1e-07A",
+   "value": 74600.0,
+   "expect": null,
+   "ok": null,
+   "unit": "ohm",
+   "step": "resistors",
+   "mode": 4,
+   "note": "recorded: R(V) of the n-well/substrate junction"
+  },
+  {
+   "name": "charplan.res.R4_nwell.R_at_3e-07A",
+   "value": 74600.0,
+   "expect": null,
+   "ok": null,
+   "unit": "ohm",
+   "step": "resistors",
+   "mode": 4,
+   "note": "recorded: R(V) of the n-well/substrate junction"
+  },
+  {
+   "name": "charplan.res.R4_nwell.R_at_1e-06A",
+   "value": 74600.0,
+   "expect": null,
+   "ok": null,
+   "unit": "ohm",
+   "step": "resistors",
+   "mode": 4,
+   "note": "recorded: R(V) of the n-well/substrate junction"
+  },
+  {
+   "name": "charplan.res.R4_nwell.R_at_3e-06A",
+   "value": 74600.0,
+   "expect": null,
+   "ok": null,
+   "unit": "ohm",
+   "step": "resistors",
+   "mode": 4,
+   "note": "recorded: R(V) of the n-well/substrate junction"
+  },
+  {
+   "name": "charplan.res.R4_nwell.R_at_1e-05A",
+   "value": 74600.0,
+   "expect": null,
+   "ok": null,
+   "unit": "ohm",
+   "step": "resistors",
+   "mode": 4,
+   "note": "recorded: R(V) of the n-well/substrate junction"
+  },
+  {
+   "name": "charplan.via.via3.R",
+   "value": "replaced by resistor R4_nwell",
+   "expect": null,
+   "ok": null,
+   "unit": "",
+   "step": "via_chains",
+   "mode": 4
+  },
+  {
+   "name": "charplan.antenna.modulator_off",
+   "value": "0x0000",
+   "expect": "0x0000 (bit 5 power_up = 0)",
+   "ok": true,
+   "unit": "code",
+   "step": "antenna",
+   "note": "ua[3] is also the modulator input: the modulator stays off while the gate line sweeps"
+  },
+  {
+   "name": "charplan.antenna.nfet_A_long.path",
+   "value": "0x10/1",
+   "expect": "0x10/1",
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "antenna",
+   "mode": 21
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.0.00V",
+   "value": 3.13356033e-10,
+   "expect": [
+    -1.11531645e-13,
+    2.81669778e-05
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.0.10V",
+   "value": 1.92541523e-09,
+   "expect": [
+    -1.21004417e-13,
+    4.2155622e-05
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.0.20V",
+   "value": 1.0682977e-08,
+   "expect": [
+    -1.32673779e-13,
+    5.58333673e-05
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.0.30V",
+   "value": 5.35041962e-08,
+   "expect": [
+    -1.4591562e-13,
+    6.90575544e-05
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.0.40V",
+   "value": 2.32489582e-07,
+   "expect": [
+    -1.59280177e-13,
+    8.17104662e-05
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.0.50V",
+   "value": 8.51718803e-07,
+   "expect": [
+    -1.72072777e-13,
+    9.37559968e-05
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.0.60V",
+   "value": 2.59702885e-06,
+   "expect": [
+    -1.83369122e-13,
+    0.000105182292
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.0.70V",
+   "value": 6.45012869e-06,
+   "expect": [
+    -1.92839585e-13,
+    0.000115986604
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.0.80V",
+   "value": 1.2844099e-05,
+   "expect": [
+    -1.9779473e-13,
+    0.000126171622
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.0.90V",
+   "value": 2.18788956e-05,
+   "expect": [
+    -1.80120799e-13,
+    0.000136584677
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.1.00V",
+   "value": 3.09324062e-05,
+   "expect": [
+    -3.63577093e-14,
+    0.000145502148
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.1.10V",
+   "value": 4.00444718e-05,
+   "expect": [
+    8.79930219e-13,
+    0.000153833824
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.1.20V",
+   "value": 4.89187742e-05,
+   "expect": [
+    6.63582645e-12,
+    0.000161596687
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.1.30V",
+   "value": 5.74478694e-05,
+   "expect": [
+    4.31580023e-11,
+    0.000168809777
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.1.40V",
+   "value": 6.56101392e-05,
+   "expect": [
+    2.76686215e-10,
+    0.000175493715
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.1.50V",
+   "value": 7.34218259e-05,
+   "expect": [
+    1.76582618e-09,
+    0.000181670261
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.1.60V",
+   "value": 8.09180558e-05,
+   "expect": [
+    1.10307944e-08,
+    0.000187361148
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.1.70V",
+   "value": 8.81471083e-05,
+   "expect": [
+    6.49340037e-08,
+    0.000192588059
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna_fg.A.Id.1.80V",
+   "value": 9.54853063e-05,
+   "expect": [
+    3.65140242e-07,
+    0.00019758085
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 21,
+   "device": "A floating gate",
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 control gate",
+   "note": "recorded: the stored charge is unknown; expect = the family range"
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.path",
+   "value": "0x20/1",
+   "expect": "0x20/1",
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "antenna",
+   "mode": 22
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.0.00V",
+   "value": -4.043041617684314e-11,
+   "expect": [
+    -4.673462435141389e-11,
+    -3.6664909460896594e-11
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": -4.043041617684314e-11
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.0.10V",
+   "value": -4.018431205502563e-11,
+   "expect": [
+    -4.672365471909363e-11,
+    -3.373844402153348e-11
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": -4.018431205502563e-11
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.0.20V",
+   "value": -3.6627529604729e-11,
+   "expect": [
+    -4.65221844766999e-11,
+    3.3769634380943326e-12
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": -3.6627529604729e-11
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.0.30V",
+   "value": 1.4560422088380433e-11,
+   "expect": [
+    -4.286127240846803e-11,
+    4.696755921080122e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 1.4560422088380433e-11
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.0.40V",
+   "value": 7.382206154547224e-10,
+   "expect": [
+    2.2985569241089393e-11,
+    6.142595363194079e-09
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 7.382206154547224e-10
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.0.50V",
+   "value": 1.0349507927975467e-08,
+   "expect": [
+    1.1600703476573846e-09,
+    6.864379287595224e-08
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 1.0349507927975467e-08
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.0.60V",
+   "value": 1.1682959821829221e-07,
+   "expect": [
+    1.8117727414758387e-08,
+    6.147351168618847e-07
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 1.1682959821829221e-07
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.0.70V",
+   "value": 9.573844054036982e-07,
+   "expect": [
+    1.9470057010598314e-07,
+    3.88580844745432e-06
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 9.573844054036982e-07
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.0.80V",
+   "value": 5.1777359505514885e-06,
+   "expect": [
+    1.3782506890685484e-06,
+    1.4394715035686126e-05
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 5.1777359505514885e-06
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.0.90V",
+   "value": 1.5843377480722902e-05,
+   "expect": [
+    6.281992688710554e-06,
+    3.0877198279257165e-05
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 1.5843377480722902e-05
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.1.00V",
+   "value": 3.0216742665161807e-05,
+   "expect": [
+    1.6182845294397065e-05,
+    4.844720964653303e-05
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 3.0216742665161807e-05
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.1.10V",
+   "value": 4.499793186977867e-05,
+   "expect": [
+    2.8110507655602546e-05,
+    6.51551043541795e-05
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 4.499793186977867e-05
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.1.20V",
+   "value": 5.9092844711486464e-05,
+   "expect": [
+    4.0161159639635004e-05,
+    8.060663856227945e-05
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 5.9092844711486464e-05
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.1.30V",
+   "value": 7.224673910355763e-05,
+   "expect": [
+    5.177488613559418e-05,
+    9.477184479810608e-05
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 7.224673910355763e-05
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.1.40V",
+   "value": 8.441568142621931e-05,
+   "expect": [
+    6.279925416069591e-05,
+    0.00010769010848137446
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 8.441568142621931e-05
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.1.50V",
+   "value": 9.561080129323972e-05,
+   "expect": [
+    7.318951783249437e-05,
+    0.00011941698449717238
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 9.561080129323972e-05
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.1.60V",
+   "value": 0.00010586266880358102,
+   "expect": [
+    8.293481483326437e-05,
+    0.0001300153441335001
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 0.00010586266880358102
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.1.70V",
+   "value": 0.00011521149034126949,
+   "expect": [
+    9.203883648577907e-05,
+    0.00013955257327297898
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 0.00011521149034126949
+  },
+  {
+   "name": "charplan.antenna.nfet_B_short.Id.1.80V",
+   "value": 0.0001237030179747269,
+   "expect": [
+    0.00010051347547273386,
+    0.00014809839893253131
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "antenna",
+   "mode": 22,
+   "pins": "ua0 force 0.1 V, ua1 sense, ua3 gate",
+   "plan_tt_A": 0.0001237030179747269
+  },
+  {
+   "name": "charplan.antenna_fg.A.vcg_10nA",
+   "value": 0.1961,
+   "expect": [
+    0.0,
+    1.8
+   ],
+   "ok": null,
+   "unit": "V",
+   "step": "antenna",
+   "note": "Vcg where A reaches 10 nA; none inside the sweep = charge too negative"
+  },
+  {
+   "name": "charplan.antenna_fg.B.vcg_10nA",
+   "value": 0.4987,
+   "expect": [
+    0.0,
+    1.8
+   ],
+   "ok": null,
+   "unit": "V",
+   "step": "antenna"
+  },
+  {
+   "name": "charplan.antenna_fg.shift_A_minus_B",
+   "value": -0.3026,
+   "expect": [
+    -0.4449,
+    1.1492
+   ],
+   "ok": null,
+   "unit": "V",
+   "step": "antenna",
+   "note": "recorded with the family range of the shift; Vfg0 follows from it with the coupling ratio (TCAD)"
+  },
+  {
+   "name": "charplan.comb.mode0_baseline.path",
+   "value": "0x00/keeper 0",
+   "expect": "0x00/keeper 0",
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "combs",
+   "mode": 0
+  },
+  {
+   "name": "charplan.comb.mode0_baseline.I",
+   "value": 1.0048301643677378e-09,
+   "expect": [
+    1.7147698513343874e-11,
+    3.4613916179503945e-09
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "combs",
+   "mode": 0,
+   "pins": "ua0 force 1.8 V, ua2 at 0 V",
+   "plan_corner_A": 1.0048301643677378e-09
+  },
+  {
+   "name": "charplan.fg_thin.path",
+   "value": "0x80/keeper 0",
+   "expect": "0x80/keeper 0",
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "floating_gate",
+   "mode": 8
+  },
+  {
+   "name": "charplan.fg_thin.Id.0.0V",
+   "value": -2.81664709873553e-05,
+   "expect": [
+    -5.793435224366019e-05,
+    -2.8404434920016698e-09
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.0.1V",
+   "value": -2.2299048467521115e-05,
+   "expect": [
+    -5.150128558633214e-05,
+    -3.696285968951996e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.0.2V",
+   "value": -1.7021076311368705e-05,
+   "expect": [
+    -4.5361842694734795e-05,
+    4.416560662695652e-11
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.0.3V",
+   "value": -1.2648728324743462e-05,
+   "expect": [
+    -3.986712215550054e-05,
+    8.700698710274302e-11
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.0.4V",
+   "value": -8.849985088505711e-06,
+   "expect": [
+    -3.459140295099598e-05,
+    9.192695041128831e-11
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.0.5V",
+   "value": -5.784550578896976e-06,
+   "expect": [
+    -2.972771404198307e-05,
+    9.464216629893858e-11
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.0.6V",
+   "value": -3.434781774983031e-06,
+   "expect": [
+    -2.525789476342283e-05,
+    9.910482251972826e-11
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.0.7V",
+   "value": -1.7801950851473062e-06,
+   "expect": [
+    -2.1162754742188318e-05,
+    1.059838170169577e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.0.8V",
+   "value": -7.976066236969243e-07,
+   "expect": [
+    -1.7547934709262803e-05,
+    1.1386218703924452e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.0.9V",
+   "value": -2.888402949452352e-07,
+   "expect": [
+    -1.412586310389735e-05,
+    1.2088638525489654e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.1.0V",
+   "value": -9.275586437352084e-08,
+   "expect": [
+    -1.1081718771357743e-05,
+    1.2492750849646024e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.1.1V",
+   "value": -2.863971838915618e-08,
+   "expect": [
+    -8.45356376736045e-06,
+    1.2581478721391326e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.1.2V",
+   "value": -8.855524103324691e-09,
+   "expect": [
+    -6.204845062726253e-06,
+    1.2524820419928301e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.1.3V",
+   "value": -2.2746641617446195e-09,
+   "expect": [
+    -4.182760736555747e-06,
+    1.2541627005376935e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.1.4V",
+   "value": -3.763068912315132e-10,
+   "expect": [
+    -2.529313657518692e-06,
+    1.2733089099929854e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.1.5V",
+   "value": 6.567717344326802e-11,
+   "expect": [
+    -1.3041456093262973e-06,
+    1.4429715806056173e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.1.6V",
+   "value": 4.969333784246015e-10,
+   "expect": [
+    -5.403565472866558e-07,
+    5.100927158157282e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.1.7V",
+   "value": 4.283081359651125e-09,
+   "expect": [
+    -1.7720934808008006e-07,
+    4.288129473764921e-09
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thin.Id.1.8V",
+   "value": 3.4189702222124704e-08,
+   "expect": [
+    3.015304376009068e-08,
+    3.4194158669484286e-08
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 8,
+   "device": "thin",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.comb.mode8_combn.I",
+   "value": "replaced by the floating gate",
+   "expect": null,
+   "ok": null,
+   "unit": "",
+   "step": "combs",
+   "mode": 8,
+   "note": "this comb slot holds a floating-gate device; its leakage row is replaced by charplan.fg_thin.Id"
+  },
+  {
+   "name": "charplan.fg_thick.path",
+   "value": "0x40/keeper 0",
+   "expect": "0x40/keeper 0",
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "floating_gate",
+   "mode": 7
+  },
+  {
+   "name": "charplan.fg_thick.Id.0.0V",
+   "value": -2.6652241115886028e-05,
+   "expect": [
+    -9.198151754346495e-05,
+    -1.1315865802924178e-05
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.0.1V",
+   "value": -2.2266017418924057e-05,
+   "expect": [
+    -8.572349146854398e-05,
+    -7.964175002041277e-06
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.0.2V",
+   "value": -1.8124234201277584e-05,
+   "expect": [
+    -7.937424980695136e-05,
+    -5.042159088456898e-06
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.0.3V",
+   "value": -1.4482417087242186e-05,
+   "expect": [
+    -7.332677841869525e-05,
+    -2.80515235053199e-06
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.0.4V",
+   "value": -1.1078632192816517e-05,
+   "expect": [
+    -6.713992891012519e-05,
+    -1.205267991590303e-06
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.0.5V",
+   "value": -8.066641996047209e-06,
+   "expect": [
+    -6.104794666447725e-05,
+    -3.7389100576844736e-07
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.0.6V",
+   "value": -5.469432023792898e-06,
+   "expect": [
+    -5.505922440424828e-05,
+    -8.860301421609276e-08
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.0.7V",
+   "value": -3.3311945658019048e-06,
+   "expect": [
+    -4.917556736765647e-05,
+    -2.127092904270171e-08
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.0.8V",
+   "value": -1.7696008773164651e-06,
+   "expect": [
+    -4.358383566181682e-05,
+    -7.468213784807915e-09
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.0.9V",
+   "value": -7.284642611028397e-07,
+   "expect": [
+    -3.784227631559559e-05,
+    -3.96174100399107e-09
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.1.0V",
+   "value": -2.2627209393220158e-07,
+   "expect": [
+    -3.246176045229331e-05,
+    -2.6478565425071016e-09
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.1.1V",
+   "value": -5.6451129394763e-08,
+   "expect": [
+    -2.7755942158536986e-05,
+    -1.861408026230618e-09
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.1.2V",
+   "value": -1.3742457555549867e-08,
+   "expect": [
+    -2.3375416804905984e-05,
+    -1.3178224353999864e-09
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.1.3V",
+   "value": -3.341891003946042e-09,
+   "expect": [
+    -1.8934774385972662e-05,
+    -9.000217834217462e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.1.4V",
+   "value": -1.0340323084968682e-09,
+   "expect": [
+    -1.4647113650358852e-05,
+    -5.92900369197507e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.1.5V",
+   "value": -4.404062767456887e-10,
+   "expect": [
+    -1.054376477513673e-05,
+    -3.649204386853199e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.1.6V",
+   "value": -1.2428525071902608e-10,
+   "expect": [
+    -6.66619970013912e-06,
+    -1.1129921241589279e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.1.7V",
+   "value": 1.2761327254901256e-10,
+   "expect": [
+    -3.2146031482939586e-06,
+    1.3011353493883062e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.fg_thick.Id.1.8V",
+   "value": 3.4348948853087597e-10,
+   "expect": [
+    -7.276767540221833e-08,
+    3.441338122039685e-10
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "floating_gate",
+   "mode": 7,
+   "device": "thick",
+   "pins": "ua2 1.8 V source, ua0 force, ua1 sense",
+   "note": "band = the simulated family over the initial gate charges"
+  },
+  {
+   "name": "charplan.comb.mode7_combf.I",
+   "value": "replaced by the floating gate",
+   "expect": null,
+   "ok": null,
+   "unit": "",
+   "step": "combs",
+   "mode": 7,
+   "note": "this comb slot holds a floating-gate device; its leakage row is replaced by charplan.fg_thick.Id"
+  },
+  {
+   "name": "charplan.island.I_at_rest",
+   "value": 5.14433270654544e-09,
+   "expect": [
+    4.3996587721722936e-10,
+    2.8916543377432604e-08
+   ],
+   "ok": true,
+   "unit": "A",
+   "step": "island",
+   "pins": "ua2 1.8 V, ui[6] low",
+   "plan_corner_A": 5.14433270654544e-09
+  },
+  {
+   "name": "charplan.probe.1.path",
+   "value": 1,
+   "expect": 1,
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "probe_nodes",
+   "probe": 1
+  },
+  {
+   "name": "charplan.probe.1.O1P",
+   "value": 0.865,
+   "expect": [
+    0.865,
+    0.8793
+   ],
+   "ok": true,
+   "unit": "V",
+   "step": "probe_nodes",
+   "probe": 1,
+   "pins": "ua5 voltmeter",
+   "note": null
+  },
+  {
+   "name": "charplan.probe.2.path",
+   "value": 2,
+   "expect": 2,
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "probe_nodes",
+   "probe": 2
+  },
+  {
+   "name": "charplan.probe.2.O1N",
+   "value": 0.9478,
+   "expect": [
+    0.8917,
+    0.9478
+   ],
+   "ok": true,
+   "unit": "V",
+   "step": "probe_nodes",
+   "probe": 2,
+   "pins": "ua5 voltmeter",
+   "note": null
+  },
+  {
+   "name": "charplan.probe.3.path",
+   "value": 4,
+   "expect": 4,
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "probe_nodes",
+   "probe": 3
+  },
+  {
+   "name": "charplan.probe.3.VCM",
+   "value": 0.8992,
+   "expect": [
+    0.8985,
+    0.8992
+   ],
+   "ok": true,
+   "unit": "V",
+   "step": "probe_nodes",
+   "probe": 3,
+   "pins": "ua5 voltmeter",
+   "note": null
+  },
+  {
+   "name": "charplan.probe.4.path",
+   "value": 8,
+   "expect": 8,
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "probe_nodes",
+   "probe": 4
+  },
+  {
+   "name": "charplan.probe.4.VBN",
+   "value": 0.6343,
+   "expect": [
+    0.6343,
+    0.6595
+   ],
+   "ok": true,
+   "unit": "V",
+   "step": "probe_nodes",
+   "probe": 4,
+   "pins": "ua5 voltmeter",
+   "note": null
+  },
+  {
+   "name": "charplan.probe.5.path",
+   "value": 16,
+   "expect": 16,
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "probe_nodes",
+   "probe": 5
+  },
+  {
+   "name": "charplan.probe.5.VBP",
+   "value": 0.6877,
+   "expect": [
+    0.6529,
+    0.6877
+   ],
+   "ok": true,
+   "unit": "V",
+   "step": "probe_nodes",
+   "probe": 5,
+   "pins": "ua5 voltmeter",
+   "note": null
+  },
+  {
+   "name": "charplan.probe.6.path",
+   "value": 32,
+   "expect": 32,
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "probe_nodes",
+   "probe": 6
+  },
+  {
+   "name": "charplan.probe.6.VCN",
+   "value": 0.8753,
+   "expect": [
+    0.8753,
+    0.9069
+   ],
+   "ok": true,
+   "unit": "V",
+   "step": "probe_nodes",
+   "probe": 6,
+   "pins": "ua5 voltmeter",
+   "note": null
+  },
+  {
+   "name": "charplan.probe.7.path",
+   "value": 64,
+   "expect": 64,
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "probe_nodes",
+   "probe": 7
+  },
+  {
+   "name": "charplan.probe.7.VCP",
+   "value": 0.5522,
+   "expect": [
+    0.5211,
+    0.5522
+   ],
+   "ok": true,
+   "unit": "V",
+   "step": "probe_nodes",
+   "probe": 7,
+   "pins": "ua5 voltmeter",
+   "note": null
+  },
+  {
+   "name": "charplan.probe.8.path",
+   "value": 128,
+   "expect": 128,
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "probe_nodes",
+   "probe": 8
+  },
+  {
+   "name": "charplan.probe.8.VDHI",
+   "value": 0.9547,
+   "expect": [
+    0.9546,
+    0.9547
+   ],
+   "ok": true,
+   "unit": "V",
+   "step": "probe_nodes",
+   "probe": 8,
+   "pins": "ua5 voltmeter",
+   "note": null
+  },
+  {
+   "name": "charplan.probe.9.path",
+   "value": 256,
+   "expect": 256,
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "step": "probe_nodes",
+   "probe": 9
+  },
+  {
+   "name": "charplan.probe.9.VDLO",
+   "value": 0.8423,
+   "expect": [
+    0.8422,
+    0.8423
+   ],
+   "ok": true,
+   "unit": "V",
+   "step": "probe_nodes",
+   "probe": 9,
+   "pins": "ua5 voltmeter",
+   "note": null
+  }
+ ],
+ "ops": [
+  [
+   "wr",
+   [
+    8,
+    1
+   ],
+   1
+  ],
+  [
+   "wr",
+   [
+    7,
+    14
+   ],
+   14
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   1
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   8192
+  ],
+  [
+   "smu",
+   [
+    "force_i_read_v",
+    {
+     "pin": "ua0",
+     "i_A": 0.0001,
+     "sense": "ua1"
+    }
+   ],
+   3.9686300000000005
+  ],
+  [
+   "smu",
+   [
+    "force_i_read_v",
+    {
+     "pin": "ua0",
+     "i_A": -0.0001,
+     "sense": "ua1"
+    }
+   ],
+   -3.9686300000000005
+  ],
+  [
+   "wr",
+   [
+    8,
+    2
+   ],
+   2
+  ],
+  [
+   "wr",
+   [
+    7,
+    14
+   ],
+   14
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   2
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   8192
+  ],
+  [
+   "smu",
+   [
+    "force_i_read_v",
+    {
+     "pin": "ua0",
+     "i_A": 0.0001,
+     "sense": "ua1"
+    }
+   ],
+   0.12317000000000002
+  ],
+  [
+   "smu",
+   [
+    "force_i_read_v",
+    {
+     "pin": "ua0",
+     "i_A": -0.0001,
+     "sense": "ua1"
+    }
+   ],
+   -0.12317000000000002
+  ],
+  [
+   "wr",
+   [
+    8,
+    3
+   ],
+   3
+  ],
+  [
+   "wr",
+   [
+    7,
+    14
+   ],
+   14
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   4
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   8192
+  ],
+  [
+   "smu",
+   [
+    "force_i_read_v",
+    {
+     "pin": "ua0",
+     "i_A": 0.0001,
+     "sense": "ua1",
+     "low": "PROBE 14"
+    }
+   ],
+   0.686
+  ],
+  [
+   "wr",
+   [
+    8,
+    4
+   ],
+   4
+  ],
+  [
+   "wr",
+   [
+    7,
+    14
+   ],
+   14
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   8
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   8192
+  ],
+  [
+   "smu",
+   [
+    "force_i_read_v",
+    {
+     "pin": "ua0",
+     "i_A": 1e-06,
+     "sense": "ua1",
+     "low": "PROBE 14"
+    }
+   ],
+   0.0746
+  ],
+  [
+   "smu",
+   [
+    "force_i_read_v",
+    {
+     "pin": "ua0",
+     "i_A": 1e-07,
+     "sense": "ua1",
+     "low": "PROBE 14"
+    }
+   ],
+   0.00746
+  ],
+  [
+   "smu",
+   [
+    "force_i_read_v",
+    {
+     "pin": "ua0",
+     "i_A": 3e-07,
+     "sense": "ua1",
+     "low": "PROBE 14"
+    }
+   ],
+   0.02238
+  ],
+  [
+   "smu",
+   [
+    "force_i_read_v",
+    {
+     "pin": "ua0",
+     "i_A": 1e-06,
+     "sense": "ua1",
+     "low": "PROBE 14"
+    }
+   ],
+   0.0746
+  ],
+  [
+   "smu",
+   [
+    "force_i_read_v",
+    {
+     "pin": "ua0",
+     "i_A": 3e-06,
+     "sense": "ua1",
+     "low": "PROBE 14"
+    }
+   ],
+   0.2238
+  ],
+  [
+   "smu",
+   [
+    "force_i_read_v",
+    {
+     "pin": "ua0",
+     "i_A": 1e-05,
+     "sense": "ua1",
+     "low": "PROBE 14"
+    }
+   ],
+   0.7460000000000001
+  ],
+  [
+   "wr",
+   [
+    7,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "rd",
+   [
+    11
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    8,
+    21
+   ],
+   21
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   16
+  ],
+  [
+   "peek",
+   [
+    "ant_gate_en"
+   ],
+   1
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.0
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.0
+    }
+   ],
+   3.13356033e-10
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.1
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.1
+    }
+   ],
+   1.92541523e-09
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.2
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.2
+    }
+   ],
+   1.0682977e-08
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.3
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.3
+    }
+   ],
+   5.35041962e-08
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.4
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.4
+    }
+   ],
+   2.32489582e-07
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.5
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.5
+    }
+   ],
+   8.51718803e-07
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.6
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.6
+    }
+   ],
+   2.59702885e-06
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.7
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.7
+    }
+   ],
+   6.45012869e-06
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.8
+    }
+   ],
+   1.2844099e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.9
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.9
+    }
+   ],
+   2.18788956e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.0
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.0
+    }
+   ],
+   3.09324062e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.1
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.1
+    }
+   ],
+   4.00444718e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.2
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.2
+    }
+   ],
+   4.89187742e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.3
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.3
+    }
+   ],
+   5.74478694e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.4
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.4
+    }
+   ],
+   6.56101392e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.5
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.5
+    }
+   ],
+   7.34218259e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.6
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.6
+    }
+   ],
+   8.09180558e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.7
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.7
+    }
+   ],
+   8.81471083e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.8
+    }
+   ],
+   9.54853063e-05
+  ],
+  [
+   "wr",
+   [
+    8,
+    22
+   ],
+   22
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   32
+  ],
+  [
+   "peek",
+   [
+    "ant_gate_en"
+   ],
+   1
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.0
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.0
+    }
+   ],
+   -4.043041617684314e-11
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.1
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.1
+    }
+   ],
+   -4.018431205502563e-11
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.2
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.2
+    }
+   ],
+   -3.6627529604729e-11
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.3
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.3
+    }
+   ],
+   1.4560422088380433e-11
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.4
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.4
+    }
+   ],
+   7.382206154547224e-10
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.5
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.5
+    }
+   ],
+   1.0349507927975467e-08
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.6
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.6
+    }
+   ],
+   1.1682959821829221e-07
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.7
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.7
+    }
+   ],
+   9.573844054036982e-07
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.8
+    }
+   ],
+   5.1777359505514885e-06
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    0.9
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 0.9
+    }
+   ],
+   1.5843377480722902e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.0
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.0
+    }
+   ],
+   3.0216742665161807e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.1
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.1
+    }
+   ],
+   4.499793186977867e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.2
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.2
+    }
+   ],
+   5.9092844711486464e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.3
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.3
+    }
+   ],
+   7.224673910355763e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.4
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.4
+    }
+   ],
+   8.441568142621931e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.5
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.5
+    }
+   ],
+   9.561080129323972e-05
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.6
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.6
+    }
+   ],
+   0.00010586266880358102
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.7
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.7
+    }
+   ],
+   0.00011521149034126949
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua3_V": 1.8
+    }
+   ],
+   0.0001237030179747269
+  ],
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ],
+  [
+   "stimulus",
+   [
+    "isl_powered",
+    0
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "keeper_en"
+   ],
+   0
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.8
+    }
+   ],
+   1.0048301643677378e-09
+  ],
+  [
+   "stimulus",
+   [
+    "isl_powered",
+    1
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ],
+  [
+   "ui",
+   [
+    6,
+    0
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "stimulus",
+   [
+    "ua2_V",
+    1.8
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    8
+   ],
+   8
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   128
+  ],
+  [
+   "peek",
+   [
+    "keeper_en"
+   ],
+   0
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.0,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -2.81664709873553e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -2.2299048467521115e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.2,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.7021076311368705e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.3,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.2648728324743462e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.4,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -8.849985088505711e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.5,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -5.784550578896976e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.6,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -3.434781774983031e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.7,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.7801950851473062e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.8,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -7.976066236969243e-07
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.9,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -2.888402949452352e-07
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.0,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -9.275586437352084e-08
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.1,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -2.863971838915618e-08
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.2,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -8.855524103324691e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.3,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -2.2746641617446195e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.4,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -3.763068912315132e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.5,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   6.567717344326802e-11
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.6,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   4.969333784246015e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.7,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   4.283081359651125e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.8,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   3.4189702222124704e-08
+  ],
+  [
+   "stimulus",
+   [
+    "ua2_V",
+    0.0
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ],
+  [
+   "stimulus",
+   [
+    "ua2_V",
+    1.8
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    7
+   ],
+   7
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   64
+  ],
+  [
+   "peek",
+   [
+    "keeper_en"
+   ],
+   0
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.0,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -2.6652241115886028e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -2.2266017418924057e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.2,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.8124234201277584e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.3,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.4482417087242186e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.4,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.1078632192816517e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.5,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -8.066641996047209e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.6,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -5.469432023792898e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.7,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -3.3311945658019048e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.8,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.7696008773164651e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.9,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -7.284642611028397e-07
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.0,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -2.2627209393220158e-07
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.1,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -5.6451129394763e-08
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.2,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.3742457555549867e-08
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.3,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -3.341891003946042e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.4,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.0340323084968682e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.5,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -4.404062767456887e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.6,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.2428525071902608e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.7,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.2761327254901256e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.8,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   3.4348948853087597e-10
+  ],
+  [
+   "stimulus",
+   [
+    "ua2_V",
+    0.0
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ],
+  [
+   "ui",
+   [
+    6,
+    0
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.8
+    }
+   ],
+   5.14433270654544e-09
+  ],
+  [
+   "stimulus",
+   [
+    "ua3_V",
+    1.05
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    11,
+    32
+   ],
+   32
+  ],
+  [
+   "wait",
+   [
+    64
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    7,
+    1
+   ],
+   1
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   1
+  ],
+  [
+   "smu",
+   [
+    "read_v",
+    {
+     "pin": "ua5"
+    }
+   ],
+   0.865
+  ],
+  [
+   "wr",
+   [
+    7,
+    2
+   ],
+   2
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   2
+  ],
+  [
+   "smu",
+   [
+    "read_v",
+    {
+     "pin": "ua5"
+    }
+   ],
+   0.9478
+  ],
+  [
+   "wr",
+   [
+    7,
+    3
+   ],
+   3
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   4
+  ],
+  [
+   "smu",
+   [
+    "read_v",
+    {
+     "pin": "ua5"
+    }
+   ],
+   0.8992
+  ],
+  [
+   "wr",
+   [
+    7,
+    4
+   ],
+   4
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   8
+  ],
+  [
+   "smu",
+   [
+    "read_v",
+    {
+     "pin": "ua5"
+    }
+   ],
+   0.6343
+  ],
+  [
+   "wr",
+   [
+    7,
+    5
+   ],
+   5
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   16
+  ],
+  [
+   "smu",
+   [
+    "read_v",
+    {
+     "pin": "ua5"
+    }
+   ],
+   0.6877
+  ],
+  [
+   "wr",
+   [
+    7,
+    6
+   ],
+   6
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   32
+  ],
+  [
+   "smu",
+   [
+    "read_v",
+    {
+     "pin": "ua5"
+    }
+   ],
+   0.8753
+  ],
+  [
+   "wr",
+   [
+    7,
+    7
+   ],
+   7
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   64
+  ],
+  [
+   "smu",
+   [
+    "read_v",
+    {
+     "pin": "ua5"
+    }
+   ],
+   0.5522
+  ],
+  [
+   "wr",
+   [
+    7,
+    8
+   ],
+   8
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   128
+  ],
+  [
+   "smu",
+   [
+    "read_v",
+    {
+     "pin": "ua5"
+    }
+   ],
+   0.9547
+  ],
+  [
+   "wr",
+   [
+    7,
+    9
+   ],
+   9
+  ],
+  [
+   "peek",
+   [
+    "probe_en"
+   ],
+   256
+  ],
+  [
+   "smu",
+   [
+    "read_v",
+    {
+     "pin": "ua5"
+    }
+   ],
+   0.8423
+  ],
+  [
+   "wr",
+   [
+    7,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ]
+ ],
+ "conditions": "gate-level netlists of the layout, ff SDF (cell delays; interconnect delays of at most 23 ps left out), Icarus Verilog, clk 1.024 MHz, SPI at clk / 8"
+}

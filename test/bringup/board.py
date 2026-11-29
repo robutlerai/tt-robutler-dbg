@@ -145,6 +145,11 @@ def do(op):
         return capture(op[1])
     if k in ('peek', 'stimulus'):
         return None
+    if k == 'smu':
+        # a source-measure step of the characterization plan: the bench host (smu_host.py) makes it; here it is printed as an
+        # operator step and answers None, so its row is recorded for the bench, not judged on the board
+        print(json.dumps({'operator': 'smu', 'what': op[1], 'args': op[2]}))
+        return None
     raise ValueError('unknown operation %s' % k)
 
 

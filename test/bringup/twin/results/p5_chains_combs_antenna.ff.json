@@ -29,19 +29,19 @@
    "sim_only": true
   },
   {
-   "name": "combs.no_short",
+   "name": "fg.thick_drain_flag",
    "value": 0,
-   "expect": 0,
-   "ok": true,
-   "unit": "flags"
+   "expect": null,
+   "ok": null,
+   "unit": "flag"
   },
   {
-   "name": "combs.short_flagged",
-   "value": 2,
-   "expect": 2,
-   "ok": true,
-   "unit": "flags",
-   "sim_only": true
+   "name": "fg.thin_drain_flag",
+   "value": 0,
+   "expect": null,
+   "ok": null,
+   "unit": "flag",
+   "uio4": 0
   },
   {
    "name": "antenna.A_long_gate_line.select",
@@ -174,41 +174,6 @@
    "uio",
    [],
    0
-  ],
-  [
-   "stimulus",
-   [
-    "comb_short",
-    2
-   ],
-   null
-  ],
-  [
-   "wait",
-   [
-    4
-   ],
-   null
-  ],
-  [
-   "rd",
-   [
-    9
-   ],
-   32
-  ],
-  [
-   "uio",
-   [],
-   16
-  ],
-  [
-   "stimulus",
-   [
-    "comb_short",
-    0
-   ],
-   null
   ],
   [
    "wr",

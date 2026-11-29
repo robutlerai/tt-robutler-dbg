@@ -1,0 +1,65 @@
+{
+ "program": "p9_floating_gate",
+ "corner": "ff",
+ "options": {},
+ "pass": true,
+ "rows": [
+  {
+   "name": "fg.select_thick",
+   "value": "0x0007",
+   "expect": "0x0007",
+   "ok": true,
+   "unit": "code",
+   "dut_en": 64
+  },
+  {
+   "name": "fg.select_thin",
+   "value": "0x0008",
+   "expect": "0x0008",
+   "ok": true,
+   "unit": "code",
+   "dut_en": 128
+  }
+ ],
+ "ops": [
+  [
+   "wr",
+   [
+    8,
+    7
+   ],
+   7
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   64
+  ],
+  [
+   "wr",
+   [
+    8,
+    8
+   ],
+   8
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   128
+  ],
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ]
+ ],
+ "conditions": "gate-level netlists of the layout, ff SDF (cell delays; interconnect delays of at most 23 ps left out), Icarus Verilog, clk 1.024 MHz, SPI at clk / 8"
+}

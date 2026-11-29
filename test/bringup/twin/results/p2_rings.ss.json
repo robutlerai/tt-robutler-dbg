@@ -4,247 +4,360 @@
  "options": {
   "gate": 1024,
   "rings": null,
-  "tag": ""
+  "tag": "",
+  "corner": "ss"
  },
  "pass": true,
  "rows": [
   {
    "name": "ring.1.inv_1",
-   "value": 266.24,
+   "value": 253.95,
    "expect": [
-    251.8,
-    656.18
+    243.61,
+    259.99
    ],
    "ok": true,
    "unit": "MHz",
-   "count": 65,
+   "count": 62,
    "gate": 1024,
    "div_k": 8,
+   "f_MHz_corner_prediction": 251.8,
+   "count_step_MHz": 4.096,
+   "band": [
+    251.8,
+    656.18
+   ],
+   "band_ok": true,
    "f_MHz_tt_prediction": 442.69,
    "status": "0x8200"
   },
   {
    "name": "ring.2.inv_4",
-   "value": 266.24,
+   "value": 245.76,
    "expect": [
-    244.77,
-    635.11
-   ],
-   "ok": true,
-   "unit": "MHz",
-   "count": 65,
-   "gate": 1024,
-   "div_k": 8,
-   "f_MHz_tt_prediction": 435.3,
-   "status": "0x8200"
-  },
-  {
-   "name": "ring.3.nand2_1",
-   "value": 172.03,
-   "expect": [
-    163.47,
-    514.88
-   ],
-   "ok": true,
-   "unit": "MHz",
-   "count": 84,
-   "gate": 1024,
-   "div_k": 7,
-   "f_MHz_tt_prediction": 328.79,
-   "status": "0x8200"
-  },
-  {
-   "name": "ring.4.nor2_1",
-   "value": 122.88,
-   "expect": [
-    118.52,
-    340.74
+    236.58,
+    252.96
    ],
    "ok": true,
    "unit": "MHz",
    "count": 60,
    "gate": 1024,
+   "div_k": 8,
+   "f_MHz_corner_prediction": 244.77,
+   "count_step_MHz": 4.096,
+   "band": [
+    244.77,
+    635.11
+   ],
+   "band_ok": true,
+   "f_MHz_tt_prediction": 435.3,
+   "status": "0x8200"
+  },
+  {
+   "name": "ring.3.nand2_1",
+   "value": 163.84,
+   "expect": [
+    159.37,
+    167.57
+   ],
+   "ok": true,
+   "unit": "MHz",
+   "count": 80,
+   "gate": 1024,
    "div_k": 7,
-   "f_MHz_tt_prediction": 221.06,
-   "status": "0x8200"
-  },
-  {
-   "name": "ring.5.clkinv_4",
-   "value": 229.38,
-   "expect": [
-    212.5,
-    553.56
+   "f_MHz_corner_prediction": 163.47,
+   "count_step_MHz": 2.048,
+   "band": [
+    163.47,
+    514.88
    ],
-   "ok": true,
-   "unit": "MHz",
-   "count": 56,
-   "gate": 1024,
-   "div_k": 8,
-   "f_MHz_tt_prediction": 380.17,
+   "band_ok": true,
+   "f_MHz_tt_prediction": 328.79,
    "status": "0x8200"
   },
   {
-   "name": "ring.6.wire_ref",
-   "value": 557.06,
-   "expect": [
-    483.28,
-    1265.72
-   ],
-   "ok": true,
-   "unit": "MHz",
-   "count": 68,
-   "gate": 1024,
-   "div_k": 9,
-   "f_MHz_tt_prediction": 865.18,
-   "status": "0x8200"
-  },
-  {
-   "name": "ring.7.wire_m1",
-   "value": 389.12,
-   "expect": [
-    323.58,
-    836.91
-   ],
-   "ok": true,
-   "unit": "MHz",
-   "count": 95,
-   "gate": 1024,
-   "div_k": 8,
-   "f_MHz_tt_prediction": 571.2,
-   "status": "0x8200"
-  },
-  {
-   "name": "ring.8.wire_m2",
-   "value": 548.86,
-   "expect": [
-    471.79,
-    1238.36
-   ],
-   "ok": true,
-   "unit": "MHz",
-   "count": 67,
-   "gate": 1024,
-   "div_k": 9,
-   "f_MHz_tt_prediction": 845.25,
-   "status": "0x8200"
-  },
-  {
-   "name": "ring.9.wire_m3",
-   "value": 352.26,
-   "expect": [
-    301.51,
-    781.44
-   ],
-   "ok": true,
-   "unit": "MHz",
-   "count": 86,
-   "gate": 1024,
-   "div_k": 8,
-   "f_MHz_tt_prediction": 537.78,
-   "status": "0x8200"
-  },
-  {
-   "name": "ring.10.wire_m4",
-   "value": 299.01,
-   "expect": [
-    236.96,
-    630.82
-   ],
-   "ok": true,
-   "unit": "MHz",
-   "count": 73,
-   "gate": 1024,
-   "div_k": 8,
-   "f_MHz_tt_prediction": 430.61,
-   "status": "0x8200"
-  },
-  {
-   "name": "ring.11.path_replica_1",
+   "name": "ring.4.nor2_1",
    "value": 118.78,
    "expect": [
-    114.49,
-    368.24
+    114.42,
+    122.62
    ],
    "ok": true,
    "unit": "MHz",
    "count": 58,
    "gate": 1024,
    "div_k": 7,
-   "f_MHz_tt_prediction": 229.44,
+   "f_MHz_corner_prediction": 118.52,
+   "count_step_MHz": 2.048,
+   "band": [
+    118.52,
+    340.74
+   ],
+   "band_ok": true,
+   "f_MHz_tt_prediction": 221.06,
    "status": "0x8200"
   },
   {
-   "name": "ring.12.path_replica_2",
-   "value": 155.65,
+   "name": "ring.5.clkinv_4",
+   "value": 212.99,
    "expect": [
-    149.08,
-    492.25
+    204.31,
+    220.69
    ],
    "ok": true,
    "unit": "MHz",
-   "count": 76,
+   "count": 52,
    "gate": 1024,
-   "div_k": 7,
-   "f_MHz_tt_prediction": 295.51,
+   "div_k": 8,
+   "f_MHz_corner_prediction": 212.5,
+   "count_step_MHz": 4.096,
+   "band": [
+    212.5,
+    553.56
+   ],
+   "band_ok": true,
+   "f_MHz_tt_prediction": 380.17,
    "status": "0x8200"
   },
   {
-   "name": "ring.13.routing_stress",
+   "name": "ring.6.wire_ref",
    "value": 483.33,
    "expect": [
-    399.12,
-    1082.57
+    466.9,
+    499.66
    ],
    "ok": true,
    "unit": "MHz",
    "count": 59,
    "gate": 1024,
    "div_k": 9,
+   "f_MHz_corner_prediction": 483.28,
+   "count_step_MHz": 8.192,
+   "band": [
+    483.28,
+    1265.72
+   ],
+   "band_ok": true,
+   "f_MHz_tt_prediction": 865.18,
+   "status": "0x8200"
+  },
+  {
+   "name": "ring.7.wire_m1",
+   "value": 323.58,
+   "expect": [
+    315.39,
+    331.77
+   ],
+   "ok": true,
+   "unit": "MHz",
+   "count": 79,
+   "gate": 1024,
+   "div_k": 8,
+   "f_MHz_corner_prediction": 323.58,
+   "count_step_MHz": 4.096,
+   "band": [
+    323.58,
+    836.91
+   ],
+   "band_ok": true,
+   "f_MHz_tt_prediction": 571.2,
+   "status": "0x8200"
+  },
+  {
+   "name": "ring.8.wire_m2",
+   "value": 475.14,
+   "expect": [
+    455.41,
+    488.17
+   ],
+   "ok": true,
+   "unit": "MHz",
+   "count": 58,
+   "gate": 1024,
+   "div_k": 9,
+   "f_MHz_corner_prediction": 471.79,
+   "count_step_MHz": 8.192,
+   "band": [
+    471.79,
+    1238.36
+   ],
+   "band_ok": true,
+   "f_MHz_tt_prediction": 845.25,
+   "status": "0x8200"
+  },
+  {
+   "name": "ring.9.wire_m3",
+   "value": 303.1,
+   "expect": [
+    293.32,
+    309.7
+   ],
+   "ok": true,
+   "unit": "MHz",
+   "count": 74,
+   "gate": 1024,
+   "div_k": 8,
+   "f_MHz_corner_prediction": 301.51,
+   "count_step_MHz": 4.096,
+   "band": [
+    301.51,
+    781.44
+   ],
+   "band_ok": true,
+   "f_MHz_tt_prediction": 537.78,
+   "status": "0x8200"
+  },
+  {
+   "name": "ring.10.wire_m4",
+   "value": 237.57,
+   "expect": [
+    228.77,
+    245.15
+   ],
+   "ok": true,
+   "unit": "MHz",
+   "count": 58,
+   "gate": 1024,
+   "div_k": 8,
+   "f_MHz_corner_prediction": 236.96,
+   "count_step_MHz": 4.096,
+   "band": [
+    236.96,
+    630.82
+   ],
+   "band_ok": true,
+   "f_MHz_tt_prediction": 430.61,
+   "status": "0x8200"
+  },
+  {
+   "name": "ring.11.path_replica_1",
+   "value": 114.69,
+   "expect": [
+    110.39,
+    118.59
+   ],
+   "ok": true,
+   "unit": "MHz",
+   "count": 56,
+   "gate": 1024,
+   "div_k": 7,
+   "f_MHz_corner_prediction": 114.49,
+   "count_step_MHz": 2.048,
+   "band": [
+    114.49,
+    368.24
+   ],
+   "band_ok": true,
+   "f_MHz_tt_prediction": 229.44,
+   "status": "0x8200"
+  },
+  {
+   "name": "ring.12.path_replica_2",
+   "value": 147.46,
+   "expect": [
+    144.98,
+    153.18
+   ],
+   "ok": true,
+   "unit": "MHz",
+   "count": 72,
+   "gate": 1024,
+   "div_k": 7,
+   "f_MHz_corner_prediction": 149.08,
+   "count_step_MHz": 2.048,
+   "band": [
+    149.08,
+    492.25
+   ],
+   "band_ok": false,
+   "f_MHz_tt_prediction": 295.51,
+   "status": "0x8200"
+  },
+  {
+   "name": "ring.13.routing_stress",
+   "value": 401.41,
+   "expect": [
+    382.74,
+    415.5
+   ],
+   "ok": true,
+   "unit": "MHz",
+   "count": 49,
+   "gate": 1024,
+   "div_k": 9,
+   "f_MHz_corner_prediction": 399.12,
+   "count_step_MHz": 8.192,
+   "band": [
+    399.12,
+    1082.57
+   ],
+   "band_ok": true,
    "f_MHz_tt_prediction": 732.32,
    "status": "0x8200"
   },
   {
    "name": "ring.14.routed_inv4_a",
-   "value": 557.06,
+   "value": 483.33,
    "expect": [
-    482.55,
-    1261.32
+    466.17,
+    498.93
    ],
    "ok": true,
    "unit": "MHz",
-   "count": 68,
+   "count": 59,
    "gate": 1024,
    "div_k": 9,
+   "f_MHz_corner_prediction": 482.55,
+   "count_step_MHz": 8.192,
+   "band": [
+    482.55,
+    1261.32
+   ],
+   "band_ok": true,
    "f_MHz_tt_prediction": 863.18,
    "status": "0x8200"
   },
   {
    "name": "ring.15.routed_inv4_b",
-   "value": 557.06,
+   "value": 483.33,
    "expect": [
-    480.66,
-    1257.91
+    464.28,
+    497.04
    ],
    "ok": true,
    "unit": "MHz",
-   "count": 68,
+   "count": 59,
    "gate": 1024,
    "div_k": 9,
+   "f_MHz_corner_prediction": 480.66,
+   "count_step_MHz": 8.192,
+   "band": [
+    480.66,
+    1257.91
+   ],
+   "band_ok": true,
    "f_MHz_tt_prediction": 860.42,
    "status": "0x8200"
   },
   {
    "name": "ring.16.island_inverter_ring",
-   "value": 126.98,
+   "value": 124.93,
    "expect": [
-    123.75,
-    320.01
+    119.65,
+    127.85
    ],
    "ok": true,
    "unit": "MHz",
-   "count": 62,
+   "count": 61,
    "gate": 1024,
    "div_k": 7,
+   "f_MHz_corner_prediction": 123.75,
+   "count_step_MHz": 2.048,
+   "band": [
+    123.75,
+    320.01
+   ],
+   "band_ok": true,
    "f_MHz_tt_prediction": 216.41,
    "status": "0x8300"
   },
@@ -323,7 +436,7 @@
    [
     3
    ],
-   65
+   62
   ],
   [
    "wr",
@@ -391,7 +504,7 @@
    [
     3
    ],
-   65
+   60
   ],
   [
    "wr",
@@ -459,7 +572,7 @@
    [
     3
    ],
-   84
+   80
   ],
   [
    "wr",
@@ -527,7 +640,7 @@
    [
     3
    ],
-   60
+   58
   ],
   [
    "wr",
@@ -595,7 +708,7 @@
    [
     3
    ],
-   56
+   52
   ],
   [
    "wr",
@@ -663,7 +776,7 @@
    [
     3
    ],
-   68
+   59
   ],
   [
    "wr",
@@ -731,7 +844,7 @@
    [
     3
    ],
-   95
+   79
   ],
   [
    "wr",
@@ -799,7 +912,7 @@
    [
     3
    ],
-   67
+   58
   ],
   [
    "wr",
@@ -867,7 +980,7 @@
    [
     3
    ],
-   86
+   74
   ],
   [
    "wr",
@@ -935,7 +1048,7 @@
    [
     3
    ],
-   73
+   58
   ],
   [
    "wr",
@@ -1003,7 +1116,7 @@
    [
     3
    ],
-   58
+   56
   ],
   [
    "wr",
@@ -1071,7 +1184,7 @@
    [
     3
    ],
-   76
+   72
   ],
   [
    "wr",
@@ -1139,7 +1252,7 @@
    [
     3
    ],
-   59
+   49
   ],
   [
    "wr",
@@ -1207,7 +1320,7 @@
    [
     3
    ],
-   68
+   59
   ],
   [
    "wr",
@@ -1275,7 +1388,7 @@
    [
     3
    ],
-   68
+   59
   ],
   [
    "wr",
@@ -1343,7 +1456,7 @@
    [
     3
    ],
-   62
+   61
   ],
   [
    "wr",

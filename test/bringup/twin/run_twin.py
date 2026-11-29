@@ -4,7 +4,7 @@
   python run_twin.py --pdk-root PDK [--corner tt|ss|ff] [--testcase p1_registers] [--out DIR]
 
 PDK is the folder that holds sky130A/ (the timed cell models sky130_fd_sc_hd.v are used without FUNCTIONAL, so their specify
-blocks carry the SDF delays; Icarus -gspecify). The gate-level netlists and the SDF of each corner are in gl/. Each program
+blocks carry the SDF delays; Icarus -gspecify, and -ginterconnect for the SDF's wire delays). The gate-level netlists and the SDF of each corner are in gl/. Each program
 writes OUT/<program>.<corner>.json: its rows (PASS / FAIL per check) and the trace of every operation with its answer.
 Exit 0 only when every selected program passed.
 """
@@ -30,7 +30,7 @@ sources = [V / 'primitives.v', V / 'sky130_fd_sc_hd.v', G / 'dbg_core.gl.v', G /
 defs = {'GL': 1, 'SDF_CORE': '"%s"' % (G / ('dbg_core.%s.sdf' % a.corner)), 'SDF_ISL': '"%s"' % (G / ('dbg_island.%s.sdf' % a.corner))}
 build = a.build_dir or str(HERE / 'sim_build' / a.corner)
 r = get_runner('icarus')
-r.build(sources=sources, hdl_toplevel='tb', build_dir=build, build_args=['-g2012', '-gspecify'], defines=defs, always=True,
+r.build(sources=sources, hdl_toplevel='tb', build_dir=build, build_args=['-g2012', '-gspecify', '-ginterconnect'], defines=defs, always=True,
         timescale=('1ns', '1ps'))
 os.environ['TWIN_OUT'] = a.out
 os.environ['CORNER'] = a.corner

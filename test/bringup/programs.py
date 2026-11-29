@@ -17,6 +17,11 @@
 #   ('peek', name)            simulation only: an internal decode net; the board answers None and the check is skipped
 #   ('stimulus', name, value) simulation only: the stand-in for an analog block (an open via chain, a shorted comb, the
 #                             modulator's recorded bitstream); the board ignores it
+#   ('smu', what, args)       a source-measure step of the characterization plan (expected_values.json "charplan", from
+#                             results/expected/expected.json): what = 'force_i_read_v' {pin, i_A, sense}, 'force_v_read_i'
+#                             {pin, v_V}, 'read_v' {pin}; answers the reading. The board prints it for the bench host
+#                             (smu_host.py) and answers None; the twin answers from its bench stand-in, which reads the
+#                             gate-level switch enables, so a wrong mux path gives a wrong or missing reading
 #   ('note', text)            a step the operator does with bench instruments (the source-measure unit on ua[*])
 #   ('row', name, value, expect, ok, unit, extra)   one result; ok is True, False or None (recorded, not judged)
 #
@@ -90,7 +95,8 @@ def p1_registers(E, opt):
 def p2_rings(E, opt):
     """Every ring at the divider of the expected-values file: COUNT over GATE clocks gives
     f = COUNT x 16 x 2^div_k x f_clk / GATE, judged against the band (ss 100 C .. ff -40 C static timing of the layout).
-    opt['gate'] sets the window (65,535 on the board; shorter in simulation, where each ring costs one event per stage)."""
+    opt['gate'] sets the window (65,535 on the board; shorter in simulation, where each ring costs one event per stage).
+    opt['corner'] (the twin only) judges each ring against that corner's static-timing value within 2 count steps instead."""
     gate = opt.get('gate', 65535)
     rings = opt.get('rings') or sorted(int(k) for k in E['rings'])
     yield ('ui', 6, 1)                       # ring 16 lives on the island: its I/O enable (the island supply is on ua[2])
@@ -109,9 +115,21 @@ def p2_rings(E, opt):
         yield ('wr', A_CTRL, ctrl())
         f = c * 16 * (1 << k) * F_CLK / gate / 1e6
         lo, hi = R['f_MHz_band']
-        ok = bool(st >> 15 & 1) and not (st >> 11 & 1) and lo <= f <= hi
-        yield row('ring.%d.%s' % (sel, R['name']), round(f, 2), [lo, hi], ok, 'MHz', count=c, gate=gate, div_k=k,
-                  f_MHz_tt_prediction=R['f_MHz_tt'], status=hexs(st))
+        done = bool(st >> 15 & 1) and not (st >> 11 & 1)
+        band_ok = done and lo <= f <= hi
+        corner = opt.get('corner')
+        if corner in ('tt', 'ss', 'ff'):
+            # the twin: judged against this corner's static-timing value within 2 count steps (the band's ss and ff edges ARE
+            # those values, so a twin run at a corner lands on either side of its edge by a count); band_ok is still recorded
+            pt = {'tt': R['f_MHz_tt'], 'ss': lo, 'ff': hi}[corner]
+            step = 16 * (1 << k) * F_CLK / gate / 1e6
+            ok = done and abs(f - pt) <= 2 * step
+            yield row('ring.%d.%s' % (sel, R['name']), round(f, 2), [round(pt - 2 * step, 2), round(pt + 2 * step, 2)], ok, 'MHz', count=c,
+                      gate=gate, div_k=k, f_MHz_corner_prediction=pt, count_step_MHz=round(step, 3), band=[lo, hi], band_ok=band_ok,
+                      f_MHz_tt_prediction=R['f_MHz_tt'], status=hexs(st))
+        else:
+            yield row('ring.%d.%s' % (sel, R['name']), round(f, 2), [lo, hi], band_ok, 'MHz', count=c, gate=gate, div_k=k,
+                      f_MHz_tt_prediction=R['f_MHz_tt'], status=hexs(st))
     yield ('ui', 6, 0)
     yield ('wr', A_GATE, 100)                # no ring selected: no edges
     yield ('wr', A_CTRL, ctrl(cnt_start=1))
@@ -181,9 +199,10 @@ def p4_scan(E, opt):
 # ---------------------------------------------------------------------------------------------------------------- 5
 def p5_chains_combs_antenna(E, opt):
     """Via chains (licon+mcon, via, via2, via3): with the chain driver and the keepers on, each far end follows the driven
-    level (STATUS[3:0] and uio[3:0]). The comb flags (STATUS[5:4], uio[4]) read 0 with no short. Antenna pair: MODE selects
+    level (STATUS[3:0] and uio[3:0]). STATUS[4] and STATUS[5] are the drains of the thick and the thin floating-gate pFETs
+    (p9): each reads 1 when its device conducts (ua[2] powered, gate charge low), so they are recorded, not judged, with uio[4]. Antenna pair: MODE selects
     device A (long gate line) or B (short) onto the Kelvin pins with ua[3] on the gates; the source-measure unit takes the
-    Id-Vg curves. In simulation the stand-ins also open one chain and short one comb, to show the flags catch them."""
+    Id-Vg curves. In simulation the stand-ins also open one chain, to show the flags catch it."""
     for lvl in (1, 0):
         yield ('wr', A_MODE, 1 << 5 | 1 << 6 | lvl << 7)
         yield ('wait', 4)
@@ -200,13 +219,8 @@ def p5_chains_combs_antenna(E, opt):
     yield ('wr', A_MODE, 0)
     st = yield ('rd', A_STATUS)
     u = yield ('uio',)
-    yield row('combs.no_short', (st >> 4) & 3, 0, (st >> 4) & 3 == 0 and (u >> 4) & 1 == 0, 'flags')
-    yield ('stimulus', 'comb_short', 0b10)              # simulation only: the unfilled comb shorted to the island supply
-    yield ('wait', 4)
-    st = yield ('rd', A_STATUS)
-    u = yield ('uio',)
-    yield row('combs.short_flagged', (st >> 4) & 3, 2, None if st is None else ((st >> 4) & 3 == 2 and (u >> 4) & 1 == 1), 'flags', sim_only=True)
-    yield ('stimulus', 'comb_short', 0)
+    yield row('fg.thick_drain_flag', (st >> 4) & 1, None, None, 'flag')
+    yield row('fg.thin_drain_flag', (st >> 5) & 1, None, None, 'flag', uio4=(u >> 4) & 1)
     for dut, name in ((5, 'A_long_gate_line'), (6, 'B_short_gate_line')):
         m = dut | 1 << 4
         v = yield ('wr', A_MODE, m)
@@ -301,6 +315,208 @@ def p8_modulator(E, opt):
     yield ('wr', A_CTRL2, 0)
 
 
+# ---------------------------------------------------------------------------------------------------------------- 9
+def p9_floating_gate(E, opt):
+    """Two floating-gate pFETs with the same hookup, thin oxide in the comb 8 slot (MODE.dut = 8) and thick oxide (5 V devices)
+    in the comb 7 slot (MODE.dut = 7). Each: source and well on ua[2], drain on the Kelvin pins (ua[0] force,
+    ua[1] sense), its poly gate floating and coupled to the drain by a MOS capacitor (about 0.5 to 0.9 of the gate's
+    capacitance, depending on bias). The register part selects it with the keepers off and checks the decode; the bench part
+    is the source-measure unit's: read the Id against V(drain) curve at ua[2] = 1.8 V, inject with short pulses at a raised
+    ua[2] and the drain low, read again, and repeat the read over days for retention. The island must be off while ua[2] is
+    raised above 1.8 V (ui[6] low, CTRL island enable 0): ua[2] is also the island supply."""
+    for m, name in ((7, 'thick'), (8, 'thin')):
+        v = yield ('wr', A_MODE, m)
+        en = yield ('peek', 'dut_en')
+        yield row('fg.select_%s' % name, hexs(v), hexs(m), v == m and (en is None or en == 1 << (m - 1)), 'code', dut_en=en)
+    yield ('note', 'floating gate: ua[2] = 1.8 V, sweep ua[0] 0 to 1.8 V with ua[1] as the remote sense, read Id on ua[0] (the first curve gives the initial charge)')
+    yield ('note', 'floating gate: injection pulses, ua[2] raised (at most 3.3 V, island off) with ua[0] held at 0 V, pulse length and count logged; read the curve again after each')
+    yield ('note', 'floating gate: retention, the same read at 1 h, 1 day and later; erase is UV on an open die only')
+    yield ('wr', A_MODE, 0)
+
+
+# ---------------------------------------------------------------------------------------------------------------- 10
+def _one_hot(v, bit):
+    return v is not None and v == 1 << bit
+
+
+def _in(v, band):
+    return v is not None and band[0] <= v <= band[1]
+
+
+def p10_charplan(E, opt):
+    """The characterization plan's bench rows (expected.json via expected_values.json "charplan"), each step as on the bench:
+    set the switches, check the switch enables are exactly the ones the step needs (simulation: peek; the board checks them
+    through the reading itself), make the source-measure reading, judge it against the plan's band. Steps: via chain Kelvin
+    resistance (MODE 1..4, PROBE 14 low side), antenna nfet Id-Vg (MODE 5, 6 with ua[3] on the gates), comb leakage against
+    the MODE 0 baseline (MODE 7, 8, keepers off), island current at rest (ui[6] low), and the replica's probe nodes on ua[5]
+    (PROBE 1..9, replica powered up, ua[3] = 1.05 V). In the twin the readings come from a stand-in that returns the plan's own
+    value for whatever structure the gate-level enables connect (the plan's tt value where it has no value for the corner): it
+    proves the path and the scale, not the process."""
+    C = E['charplan']
+    corner = opt.get('corner', 'tt')
+    # ---- via chains: +-100 uA on ua[0], sense ua[1], low side on PROBE 14
+    resk = {r['mode_dut']: (n, r) for n, r in (C.get('resistors') or {}).items()}
+    for nm in ('licon_mcon', 'via', 'via2', 'via3'):
+        R = C['via_chains'][nm]
+        k = R['mode_dut']
+        if k in resk:
+            rn, RR = resk[k]
+            yield ('wr', A_MODE, k)
+            yield ('wr', A_PROBE, 14)
+            en = yield ('peek', 'dut_en')
+            pe = yield ('peek', 'probe_en')
+            yield row('charplan.res.%s.path' % rn, None if en is None else '0x%02X/0x%04X' % (en, pe), '0x%02X/0x%04X' % (1 << (k - 1), 1 << 13),
+                      None if en is None else (_one_hot(en, k - 1) and _one_hot(pe, 13)), 'enables', sim_only=True, step='resistors', mode=k, probe=14)
+            v = yield ('smu', 'force_i_read_v', {'pin': 'ua0', 'i_A': RR['force_A'], 'sense': 'ua1', 'low': 'PROBE 14'})
+            r = None if v is None else v / RR['force_A']
+            yield row('charplan.res.%s.R' % rn, None if r is None else round(r, 1), RR['band_ohm'], None if r is None and en is None else _in(r, RR['band_ohm']),
+                      'ohm', step='resistors', mode=k, probe=14, pins='ua0 force %g A, ua1 sense minus PROBE 14' % RR['force_A'],
+                      nominal_ohm=RR['nominal_ohm'], note='replaces via chain %s in this revision' % nm)
+            for ia in RR.get('sweep_A') or []:
+                v = yield ('smu', 'force_i_read_v', {'pin': 'ua0', 'i_A': ia, 'sense': 'ua1', 'low': 'PROBE 14'})
+                yield row('charplan.res.%s.R_at_%gA' % (rn, ia), None if v is None else round(v / ia, 1), None, None, 'ohm', step='resistors', mode=k,
+                          note='recorded: R(V) of the n-well/substrate junction')
+            yield row('charplan.via.%s.R' % nm, 'replaced by resistor %s' % rn, None, None, '', step='via_chains', mode=k)
+            continue
+        yield ('wr', A_MODE, k)
+        yield ('wr', A_PROBE, 14)
+        en = yield ('peek', 'dut_en')
+        pe = yield ('peek', 'probe_en')
+        path = None if en is None else (_one_hot(en, k - 1) and _one_hot(pe, 13))
+        yield row('charplan.via.%s.path' % nm, None if en is None else '0x%02X/0x%04X' % (en, pe), '0x%02X/0x%04X' % (1 << (k - 1), 1 << 13),
+                  path, 'enables', sim_only=True, step='via_chains', mode=k, probe=14)
+        vp = yield ('smu', 'force_i_read_v', {'pin': 'ua0', 'i_A': 100e-6, 'sense': 'ua1'})
+        vn = yield ('smu', 'force_i_read_v', {'pin': 'ua0', 'i_A': -100e-6, 'sense': 'ua1'})
+        r = None if vp is None or vn is None else (vp - vn) / 200e-6
+        yield row('charplan.via.%s.R' % nm, None if r is None else round(r, 1), R['band_ohm'], None if r is None and en is None else _in(r, R['band_ohm']),
+                  'ohm', step='via_chains', mode=k, probe=14, pins='ua0 force, ua1 sense', plan_point_ohm=R['point_ohm'])
+    yield ('wr', A_PROBE, 0)
+    # ---- antenna pair: Vd 0.1 V on ua[0] (sense ua[1]), ua[3] on the gates 0..1.8 V (with charplan.antenna_fg: A is a floating-gate
+    # nFET whose control gate is the ua[3] line, recorded; B the gate-driven reference, judged; the modulator off while ua[3] sweeps)
+    AF = C.get('antenna_fg')
+    if AF:
+        yield ('wr', A_CTRL2, 0)
+        c2 = yield ('rd', A_CTRL2)
+        yield row('charplan.antenna.modulator_off', hexs(c2), '0x0000 (bit 5 power_up = 0)', None if c2 is None else (c2 >> 5) & 1 == 0, 'code',
+                  step='antenna', note='ua[3] is also the modulator input: the modulator stays off while the gate line sweeps')
+    curves = {}
+    for key in ('nfet_A_long', 'nfet_B_short'):
+        A = C['antenna'][key]
+        k = A['mode_dut']
+        fg = bool(AF) and key == 'nfet_A_long'
+        yield ('wr', A_MODE, k | 1 << 4)
+        en = yield ('peek', 'dut_en')
+        ag = yield ('peek', 'ant_gate_en')
+        yield row('charplan.antenna.%s.path' % key, None if en is None else '0x%02X/%s' % (en, ag), '0x%02X/1' % (1 << (k - 1)),
+                  None if en is None else (_one_hot(en, k - 1) and ag == 1), 'enables', sim_only=True, step='antenna', mode=k | 16)
+        cur = []
+        for vg in sorted(A['id_A'], key=float):
+            yield ('stimulus', 'ua3_V', float(vg))
+            i = yield ('smu', 'force_v_read_i', {'pin': 'ua0', 'v_V': A['vd_V'], 'sense': 'ua1', 'ua3_V': float(vg)})
+            cur.append((float(vg), i))
+            if fg:
+                fam = AF['by_corner'].get(corner) or AF['by_corner']['tt']
+                b = fam.get(vg, {}).get('band_A')
+                yield row('charplan.antenna_fg.A.Id.%sV' % vg, i, b, None, 'A', step='antenna', mode=k | 16, device='A floating gate',
+                          pins='ua0 force 0.1 V, ua1 sense, ua3 control gate', note='recorded: the stored charge is unknown; expect = the family range')
+            else:
+                b = A['id_A'][vg]['band']
+                yield row('charplan.antenna.%s.Id.%sV' % (key, vg), i, b, None if i is None and en is None else _in(i, b), 'A', step='antenna',
+                          mode=k | 16, pins='ua0 force 0.1 V, ua1 sense, ua3 gate', plan_tt_A=A['id_A'][vg]['tt'])
+        curves[key] = cur
+    if AF:
+        def at10n(cur):
+            for (v0, i0), (v1, i1) in zip(cur, cur[1:]):
+                if i0 is None or i1 is None:
+                    return None
+                if v0 == cur[0][0] and i0 >= 1e-8:
+                    return v0
+                if 0 < i0 < 1e-8 <= i1:
+                    import math
+                    return round(v0 + (v1 - v0) * (math.log(1e-8) - math.log(i0)) / (math.log(i1) - math.log(i0)), 4)
+            return None
+        va, vb = at10n(curves['nfet_A_long']), at10n(curves['nfet_B_short'])
+        yield row('charplan.antenna_fg.A.vcg_10nA', va, [0.0, 1.8], None, 'V', step='antenna', note='Vcg where A reaches 10 nA; none inside the sweep = charge too negative')
+        yield row('charplan.antenna_fg.B.vcg_10nA', vb, [0.0, 1.8], None, 'V', step='antenna')
+        sh = None if va is None or vb is None else round(va - vb, 4)
+        yield row('charplan.antenna_fg.shift_A_minus_B', sh, AF['shift_10nA_V'].get(corner) or AF['shift_10nA_V'].get('tt'), None, 'V',
+                  step='antenna', note='recorded with the family range of the shift; Vfg0 follows from it with the coupling ratio (TCAD)')
+    yield ('wr', A_MODE, 0)
+    # ---- combs: 1.8 V on ua[0], keepers off, ua[2] at 0 V; leakage against the MODE 0 baseline
+    cb = C['combs']
+    yield ('stimulus', 'isl_powered', 0)
+    base = None
+    for key, k in [(kk, mm) for kk, mm in (('mode0_baseline', 0), ('mode7_combf', 7)) if mm not in [F['mode_dut'] for F in (C.get('floating_gates') or [])]]:
+        yield ('wr', A_MODE, k)
+        en = yield ('peek', 'dut_en')
+        kp = yield ('peek', 'keeper_en')
+        want = 0 if k == 0 else 1 << (k - 1)
+        yield row('charplan.comb.%s.path' % key, None if en is None else '0x%02X/keeper %s' % (en, kp), '0x%02X/keeper 0' % want,
+                  None if en is None else (en == want and kp == 0), 'enables', sim_only=True, step='combs', mode=k)
+        i = yield ('smu', 'force_v_read_i', {'pin': 'ua0', 'v_V': cb['force_V']})
+        b = cb[key]['band_A']
+        yield row('charplan.comb.%s.I' % key, i, b, None if i is None and en is None else _in(i, b), 'A', step='combs', mode=k,
+                  pins='ua0 force 1.8 V, ua2 at 0 V', plan_corner_A=cb[key]['by_corner_A'].get(corner))
+        if k == 0:
+            base = i
+        else:
+            d = None if i is None or base is None else i - base
+            yield row('charplan.comb.%s.delta' % key, d, ['<', cb['judge_delta_below_A']], None if d is None and en is None else (d is not None and d < cb['judge_delta_below_A']),
+                      'A', step='combs', mode=k, judge='I(mode) - I(mode 0) below 10 nA')
+    yield ('stimulus', 'isl_powered', 1)
+    yield ('wr', A_MODE, 0)
+    # ---- floating gates (one Id sweep per device of charplan.floating_gates: variant D has comb 8 = thin, comb 7 = thick):
+    # ua[2] = 1.8 V on source and well, sweep ua[0] 0..1.8 V (sense ua[1]), keepers off, island off; the initial charge is
+    # unknown, so each point's band is the whole simulated family of that device at the corner
+    yield ('ui', 6, 0)
+    yield ('wr', A_CTRL, ctrl())
+    for F in C.get('floating_gates') or [dict(C['floating_gate'], label='fg')]:
+        m = F['mode_dut']
+        tag = 'fg_' + F['label'] if F['label'] != 'fg' else 'fg'
+        yield ('stimulus', 'ua2_V', F['ua2_V'])
+        yield ('wr', A_MODE, m)
+        en = yield ('peek', 'dut_en')
+        kp = yield ('peek', 'keeper_en')
+        yield row('charplan.%s.path' % tag, None if en is None else '0x%02X/keeper %s' % (en, kp), '0x%02X/keeper 0' % (1 << (m - 1)),
+                  None if en is None else (en == 1 << (m - 1) and kp == 0), 'enables', sim_only=True, step='floating_gate', mode=m)
+        fam = F['by_corner'].get(corner) or F['by_corner']['tt']
+        for vd in sorted(fam, key=float):
+            i = yield ('smu', 'force_v_read_i', {'pin': 'ua0', 'v_V': float(vd), 'sense': 'ua1', 'ua2_V': F['ua2_V']})
+            bnd = fam[vd]['band_A']
+            yield row('charplan.%s.Id.%sV' % (tag, vd), i, bnd, None if i is None and en is None else _in(i, bnd), 'A', step='floating_gate',
+                      mode=m, device=F['label'], pins='ua2 1.8 V source, ua0 force, ua1 sense',
+                      note='band = the simulated family over the initial gate charges')
+        yield ('stimulus', 'ua2_V', 0.0)
+        yield ('wr', A_MODE, 0)
+        if m in (7, 8):
+            yield row('charplan.comb.%s.I' % ('mode7_combf' if m == 7 else 'mode8_combn'), 'replaced by the floating gate', None, None, '',
+                      step='combs', mode=m, note='this comb slot holds a floating-gate device; its leakage row is replaced by charplan.%s.Id' % tag)
+    # ---- island current at rest: ua[2] 1.8 V, ui[6] low
+    yield ('ui', 6, 0)
+    i = yield ('smu', 'force_v_read_i', {'pin': 'ua2', 'v_V': 1.8})
+    b = C['island_current']['band_A']
+    yield row('charplan.island.I_at_rest', i, b, None if i is None else _in(i, b), 'A', step='island', pins='ua2 1.8 V, ui[6] low',
+              plan_corner_A=C['island_current']['by_corner_A'].get(corner))
+    # ---- probe nodes: replica powered up, ua[3] = 1.05 V, voltmeter on ua[5]
+    yield ('stimulus', 'ua3_V', 1.05)
+    yield ('wr', A_CTRL2, ctrl2(power_up=1))
+    yield ('wait', 64)
+    for kk in sorted(C['probe_nodes'], key=int):
+        P = C['probe_nodes'][kk]
+        k = int(kk)
+        yield ('wr', A_PROBE, k)
+        pe = yield ('peek', 'probe_en')
+        yield row('charplan.probe.%d.path' % k, pe, 1 << (k - 1), None if pe is None else _one_hot(pe, k - 1), 'enables', sim_only=True,
+                  step='probe_nodes', probe=k)
+        v = yield ('smu', 'read_v', {'pin': 'ua5'})
+        judged = corner in ('tt', 'ff')
+        ok = None if (v is None and pe is None) or not judged else _in(v, P['band_V'])
+        yield row('charplan.probe.%d.%s' % (k, P['node']), v, P['band_V'], ok, 'V', step='probe_nodes', probe=k, pins='ua5 voltmeter',
+                  note=None if judged else P['ss'])
+    yield ('wr', A_PROBE, 0)
+    yield ('wr', A_CTRL2, 0)
+
+
 PROGRAMS = [
     ('p1_registers', p1_registers),
     ('p2_rings', p2_rings),
@@ -310,4 +526,6 @@ PROGRAMS = [
     ('p6_island', p6_island),
     ('p7_load_probe', p7_load_probe),
     ('p8_modulator', p8_modulator),
+    ('p9_floating_gate', p9_floating_gate),
+    ('p10_charplan', p10_charplan),
 ]

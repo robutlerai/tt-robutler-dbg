@@ -42,10 +42,87 @@ def byte(v):
     return None if any(c not in '01' for c in s) else int(s, 2)
 
 
+class Bench:
+    """The twin's stand-in for the characterization plan's source-measure unit (p9_charplan's 'smu' steps). It reads the
+    switch enables the gate-level netlist ACTUALLY drives (dut_en, probe_en, keeper_en, ant_gate_en, rep_ena, ui[6]) and
+    answers with the plan's own value (expected_values.json "charplan", from results/expected/expected.json) for the one
+    structure those enables connect to the pin: the corner's value where the plan has one, else its tt value. No structure
+    connected answers None (an open pin: the source-measure unit sits at compliance); two or more connected answers None too
+    (contention), so a wrong decode can never read as a pass. It proves the path and the scale, not the process."""
+
+    def __init__(self, twin):
+        self.t, self.C, self.ua3, self.ua2 = twin, E['charplan'], 0.0, 0.0
+
+    def _int(self, name):
+        s = str(getattr(self.t.dut, name).value)
+        return None if any(c not in '01' for c in s) else int(s, 2)
+
+    def _one(self, v):
+        if v is None or v == 0 or v & (v - 1):
+            return None
+        return v.bit_length()          # 1-based index of the one bit
+
+    def reading(self, what, a):
+        dut = self._int('dut_en')
+        pe = self._int('probe_en')
+        kp = self._int('keeper_en')
+        ag = self._int('ant_gate_en')
+        k = self._one(dut)
+        if what == 'force_i_read_v' and a.get('pin') == 'ua0':
+            if k is None or not 1 <= k <= 4:
+                return None
+            if self._one(pe) != 14:      # the chain's low side returns through PROBE 14: without it no current flows
+                return None
+            rs = [x for x in (self.C.get('resistors') or {}).values() if x['mode_dut'] == k]
+            r = rs[0]['nominal_ohm'] if rs else [x for x in self.C['via_chains'].values() if x['mode_dut'] == k][0]['point_ohm']
+            return a['i_A'] * r
+        if what == 'force_v_read_i' and a.get('pin') == 'ua0':
+            if dut == 0:
+                return self.C['combs']['mode0_baseline']['by_corner_A'].get(CORNER, self.C['combs']['mode0_baseline']['by_corner_A']['tt'])
+            if k is None:
+                return None
+            if k == 5 and 'antenna_fg' in self.C:   # antenna A as a floating gate: the family's stand-in curve at the corner
+                vg = self.ua3 if ag == 1 else 0.0
+                c = self.C['antenna_fg']['standin_by_corner'].get(CORNER) or self.C['antenna_fg']['standin_by_corner']['tt']
+                return c.get('%.2f' % (round(vg * 10) / 10))
+            if k in (5, 6):
+                A = [x for x in self.C['antenna'].values() if isinstance(x, dict) and x.get('mode_dut') == k][0]
+                vg = self.ua3 if ag == 1 else 0.0        # gates float low without the gate switch
+                key = '%.2f' % (round(vg * 10) / 10)
+                return A['id_A'][key]['tt'] if key in A['id_A'] else None
+            FGS = {F['mode_dut']: F for F in (self.C.get('floating_gates') or [dict(self.C['floating_gate'])])}
+            if k in FGS:                     # a floating-gate pFET: source on ua[2]; the device's stand-in curve at the corner
+                if self.ua2 < 1.0 or kp == 1:
+                    return None if kp == 1 else 0.0
+                c = FGS[k]['standin_by_corner'].get(CORNER) or FGS[k]['standin_by_corner']['tt']
+                return c.get('%.1f' % a.get('v_V', 0.0))
+            if k == 7:
+                key = 'mode7_combf'
+                i = self.C['combs'][key]['by_corner_A'].get(CORNER, self.C['combs'][key]['by_corner_A']['tt'])
+                return i + (1e-4 if kp == 1 else 0.0)   # a keeper on sinks the forced 1.8 V: far above any leakage
+            return None
+        if what == 'force_v_read_i' and a.get('pin') == 'ua2':
+            if (self.t.ui >> 6) & 1:
+                return None                  # the plan reads the island at rest only with ui[6] low
+            return self.C['island_current']['by_corner_A'].get(CORNER, self.C['island_current']['by_corner_A']['tt'])
+        if what == 'read_v' and a.get('pin') == 'ua5':
+            p = self._one(pe)
+            if p is None:
+                return None
+            P = self.C['probe_nodes'].get(str(p))
+            if P is None:
+                return None
+            if self._int('rep_ena') != 1:
+                return 0.0                   # the replica is not powered: its nodes sit at ground
+            return P['ff_V'] if CORNER == 'ff' else P['tt_V']
+        return None
+
+
 class Twin:
     def __init__(self, dut):
         self.dut, self.ui, self.running, self.trace = dut, 0x04, False, []
         self.replica = None
+        self.bench = Bench(self)
 
     # ---- clock: free-running or single-stepped, like the board's PWM clock and clock_project_once
     async def _clock(self):
@@ -181,7 +258,12 @@ class Twin:
             return await self.capture(op[1])
         if k == 'peek':
             return byte(getattr(d, op[1]).value)
+        if k == 'smu':
+            return self.bench.reading(op[1], op[2])
         if k == 'stimulus':
+            if op[1] in ('ua3_V', 'ua2_V'):
+                setattr(self.bench, op[1][:3], float(op[2]))
+                return None
             if op[1] == 'replica_bits':
                 self.replica = REPLICA['%.2f' % op[2]]['bits']
             else:
@@ -242,7 +324,7 @@ async def p2_rings(dut):
     # a ring in a timed simulation costs one event per stage per period: a 1,024-clock window instead of the board's 65,535
     sel = [int(x) for x in os.environ.get('RINGS', '').split(',') if x]
     await run_program(dut, 'p2_rings', gate=int(os.environ.get('RING_GATE') or 1024), rings=sel or None,
-                      tag=os.environ.get('RING_TAG', ''))
+                      tag=os.environ.get('RING_TAG', ''), corner=CORNER)
 
 
 @cocotb.test()
@@ -297,3 +379,13 @@ async def frame_shape_regression(dut):
     dut._log.info('read SCRATCH: correct frame -> %06X, old frame shape -> %06X', good, old)
     assert good == (A_SCRATCH << 16 | 0x5A), 'the read frame did not return SCRATCH: %06X' % good
     assert old & 0xFFFF == ID and old >> 16 == 0, 'the old frame shape no longer reads address 0: %06X' % old
+
+
+@cocotb.test()
+async def p9_floating_gate(dut):
+    await run_program(dut, 'p9_floating_gate')
+
+
+@cocotb.test()
+async def p10_charplan(dut):
+    await run_program(dut, 'p10_charplan', corner=CORNER)

@@ -52,6 +52,25 @@ class Bench:
 
     def __init__(self, twin):
         self.t, self.C, self.ua3, self.ua2 = twin, E['charplan'], 0.0, 0.0
+        self.pump_edges = 0          # CCLK edges already turned into erase (E4)
+
+    def erase_shift(self):
+        """E4: the 1 nA point's shift of comb 8's curve from the erase the pump has done so far: CCLK = rep_clk AND rep_ui[1] (the
+        replica's C_DIG), counted at the gate level; the gate rise is TCAD's ngspice table at the corner's plate (charplan.erase),
+        less the pump's 0.1 ms rise, and the read slope is TCAD's -1.25 V per V."""
+        ER = self.C.get('erase')
+        n = self.t.cclk_edges
+        if not ER or n == 0:
+            return 0.0
+        import math
+        tab = sorted((float(a), b) for a, b in ER['by_corner'].get(CORNER, ER['by_corner']['tt'])['dvfg_V'].items())
+        te = n / 1.024e6 - ER['rise_s']
+        if te <= 0:
+            return 0.0
+        for (t0, y0), (t1, y1) in zip(tab, tab[1:]):
+            if te <= t1 or (t1, y1) == tab[-1]:
+                dv = y0 * math.exp((math.log(y1) - math.log(y0)) * (math.log(te) - math.log(t0)) / (math.log(t1) - math.log(t0)))
+                return ER['read_shift_V_per_V'] * dv
 
     def _int(self, name):
         s = str(getattr(self.t.dut, name).value)
@@ -95,7 +114,24 @@ class Bench:
                 if self.ua2 < 1.0 or kp == 1:
                     return None if kp == 1 else 0.0
                 c = FGS[k]['standin_by_corner'].get(CORNER) or FGS[k]['standin_by_corner']['tt']
-                return c.get('%.1f' % a.get('v_V', 0.0))
+                s = self.erase_shift() if k == 8 else 0.0
+                if s == 0.0:
+                    return c.get('%.1f' % a.get('v_V', 0.0))
+                # erased: the curve moves by s along Vd (log-linear between the stand-in's 0.1 V points)
+                import math
+                x = a.get('v_V', 0.0) - s
+                g = sorted((float(q), w) for q, w in c.items())
+                if x <= g[0][0]:
+                    return g[0][1]
+                if x >= g[-1][0]:
+                    return g[-1][1]
+                for (x0, y0), (x1, y1) in zip(g, g[1:]):
+                    if x0 <= x <= x1:
+                        if y0 * y1 > 0:
+                            return math.copysign(math.exp(math.log(abs(y0)) + (math.log(abs(y1)) - math.log(abs(y0))) * (x - x0) / (x1 - x0)), y0)
+                        return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+            if str(k) in (self.C.get('na_modes') or {}):
+                return None                  # E4: MODE 7 opens the Kelvin path to dangling metal
             if k == 7:
                 key = 'mode7_combf'
                 i = self.C['combs'][key]['by_corner_A'].get(CORNER, self.C['combs'][key]['by_corner_A']['tt'])
@@ -123,6 +159,14 @@ class Twin:
         self.dut, self.ui, self.running, self.trace = dut, 0x04, False, []
         self.replica = None
         self.bench = Bench(self)
+        self.cclk_edges = 0          # E4: rising edges of CCLK = rep_clk AND rep_ui[1] (the replica's C_DIG gate), from the netlist
+
+    async def _cclk(self):
+        from cocotb.triggers import RisingEdge
+        while True:
+            await RisingEdge(self.dut.rep_clk)
+            if bit(self.dut.rep_ui.value, 1) == 1:
+                self.cclk_edges += 1
 
     # ---- clock: free-running or single-stepped, like the board's PWM clock and clock_project_once
     async def _clock(self):
@@ -165,6 +209,7 @@ class Twin:
         await Timer(5, unit='ns')
         self.running = True
         cocotb.start_soon(self._clock())
+        cocotb.start_soon(self._cclk())
         await self.wait(5)
         d.rst_n.value = 1
         await self.wait(5)
@@ -257,6 +302,8 @@ class Twin:
         if k == 'capture':
             return await self.capture(op[1])
         if k == 'peek':
+            if op[1] == 'cclk_edges':
+                return self.cclk_edges
             return byte(getattr(d, op[1]).value)
         if k == 'smu':
             return self.bench.reading(op[1], op[2])
@@ -388,4 +435,4 @@ async def p9_floating_gate(dut):
 
 @cocotb.test()
 async def p10_charplan(dut):
-    await run_program(dut, 'p10_charplan', corner=CORNER)
+    await run_program(dut, 'p10_charplan', corner=CORNER, erase_clocks=int(os.environ.get('ERASE_CLOCKS') or 2048))

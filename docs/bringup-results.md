@@ -15,8 +15,8 @@ Conditions: Gate-level netlists of the two digital blocks of the layout with the
 | `p7_load_probe` | PASS (37 of 37 checks) | PASS (37 of 37 checks) | PASS (37 of 37 checks) |
 | `p8_modulator_1.05V` | PASS (2 of 2 checks) | PASS (2 of 2 checks) | PASS (2 of 2 checks) |
 | `p8_modulator_0.75V` | PASS (2 of 2 checks) | PASS (2 of 2 checks) | PASS (2 of 2 checks) |
-| `p9_floating_gate` | PASS (2 of 2 checks) | PASS (2 of 2 checks) | PASS (2 of 2 checks) |
-| `p10_charplan` | PASS (91 of 91 checks, 31 recorded) | PASS (82 of 82 checks, 40 recorded) | PASS (91 of 91 checks, 31 recorded) |
+| `p9_floating_gate` | PASS (5 of 5 checks) | PASS (5 of 5 checks) | PASS (5 of 5 checks) |
+| `p10_charplan` | PASS (94 of 94 checks, 31 recorded) | PASS (85 of 85 checks, 40 recorded) | PASS (94 of 94 checks, 31 recorded) |
 
 A check is one judged row (for example one register read back, one ring, one signature). The full rows and the trace of
 every SPI operation with its answer are in `test/bringup/twin/results/<program>.<corner>.json`; the tt traces are also in

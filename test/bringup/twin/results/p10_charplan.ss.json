@@ -2,7 +2,8 @@
  "program": "p10_charplan",
  "corner": "ss",
  "options": {
-  "corner": "ss"
+  "corner": "ss",
+  "erase_clocks": 2048
  },
  "pass": true,
  "rows": [
@@ -1428,6 +1429,52 @@
    "step": "combs",
    "mode": 7,
    "note": "this comb slot holds a floating-gate device; its leakage row is replaced by charplan.fg_thick.Id"
+  },
+  {
+   "name": "charplan.erase.no_pump_no_shift",
+   "value": 0.0,
+   "expect": [
+    -0.005,
+    0.005
+   ],
+   "ok": true,
+   "unit": "V",
+   "step": "erase",
+   "clocks": 2048,
+   "note": "the same wait with CTRL2[5] = 0: the 1 nA point stays"
+  },
+  {
+   "name": "charplan.erase.pulse",
+   "value": "0x0020",
+   "expect": "0x0020",
+   "ok": true,
+   "unit": "code",
+   "step": "erase",
+   "mode": 0,
+   "clocks": 2048,
+   "cclk_edges": 2463,
+   "pins": "MODE 0 (drain floats), ua[2] 1.8 V, keepers off"
+  },
+  {
+   "name": "charplan.erase.shift_1nA",
+   "value": -0.1011,
+   "expect": [
+    -0.1214,
+    -0.0809
+   ],
+   "ok": true,
+   "unit": "V",
+   "step": "erase",
+   "mode": 8,
+   "pulse_s": 0.002,
+   "range_ss_ff": [
+    -0.3785,
+    -0.09
+   ],
+   "predicted": -0.1012,
+   "plate_V": 5.237,
+   "pins": "ua2 1.8 V, ua0 force, ua1 sense",
+   "note": "the 1 nA drain-voltage point moves by -1.25 V per V of gate rise (TCAD); recorded on silicon: the stored charge sets the rate"
   },
   {
    "name": "charplan.island.I_at_rest",
@@ -3450,6 +3497,879 @@
     0
    ],
    0
+  ],
+  [
+   "stimulus",
+   [
+    "ua2_V",
+    1.8
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    8
+   ],
+   8
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.0,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.7459495520918047e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.3274666458507602e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.2,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -9.604903684828139e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.3,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -6.663748215888044e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.4,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -4.22425705441115e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.5,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -2.394168405310271e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.6,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.1544059888121297e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.7,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -4.4989258541114404e-07
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.8,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.4798974237759377e-07
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.9,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -4.0386438253422334e-08
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.0,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -9.513349696709437e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.1,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.638148184587451e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.2,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.1684541955022572e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.3,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.1340325605324055e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.4,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.408282710795839e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.5,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.4628189806392985e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.6,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.499749309830975e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.7,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.5432554926016056e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.8,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.8768043669679054e-10
+  ],
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    2048
+   ],
+   null
+  ],
+  [
+   "stimulus",
+   [
+    "ua2_V",
+    1.8
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    8
+   ],
+   8
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.0,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.7459495520918047e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.3274666458507602e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.2,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -9.604903684828139e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.3,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -6.663748215888044e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.4,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -4.22425705441115e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.5,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -2.394168405310271e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.6,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.1544059888121297e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.7,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -4.4989258541114404e-07
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.8,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.4798974237759377e-07
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.9,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -4.0386438253422334e-08
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.0,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -9.513349696709437e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.1,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.638148184587451e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.2,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.1684541955022572e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.3,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.1340325605324055e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.4,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.408282710795839e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.5,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.4628189806392985e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.6,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.499749309830975e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.7,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.5432554926016056e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.8,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.8768043669679054e-10
+  ],
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "cclk_edges"
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    11,
+    32
+   ],
+   32
+  ],
+  [
+   "wait",
+   [
+    2048
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "cclk_edges"
+   ],
+   2463
+  ],
+  [
+   "stimulus",
+   [
+    "ua2_V",
+    1.8
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    8,
+    8
+   ],
+   8
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.0,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.3225147770872209e-05
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.1,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -9.564432781133886e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.2,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -6.628757143168142e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.3,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -4.196645023544523e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.4,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -2.374082459893663e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.5,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.1419099704248253e-06
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.6,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -4.441521361122363e-07
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.7,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.4578660969346473e-07
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.8,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -3.9717644234505225e-08
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 0.9,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -9.32201351732135e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.0,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.588944324415501e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.1,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   -1.1418611951788484e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.2,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.1368729615953823e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.3,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.4089008331201162e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.4,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.4632402798235403e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.5,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.5002447241113364e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.6,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.5467471955508677e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.7,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.8768043669679054e-10
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua0",
+     "v_V": 1.8,
+     "sense": "ua1",
+     "ua2_V": 1.8
+    }
+   ],
+   1.8768043669679054e-10
+  ],
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ],
+  [
+   "stimulus",
+   [
+    "ua2_V",
+    0.0
+   ],
+   null
   ],
   [
    "ui",

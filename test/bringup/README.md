@@ -21,8 +21,8 @@ with its answer (`twin/results/<program>.<corner>.json`); `board.py` compares it
 | `p6_island` | supply island | nothing drives the island until `ui[6]` and the enable bit; a 1 and then a 0 pass through its 64-flop chain (STATUS[7], `uio[6]`); with the chain folded into the MISR the signature equals the model |
 | `p7_load_probe` | probe mux and load bank | PROBE 0 to 15 select one node each; for PROBE 10 to 13, 0 to 4 load steps (the IR-drop points read on `ua[5]`) |
 | `p8_modulator` | delta-sigma modulator | power up, capture `uo[3]` on the rising edges of `uo[4]`, density of ones inside the band for the `ua[3]` voltage applied |
-| `p9_floating_gate` | thin and thick floating-gate pFETs | MODE 8 (thin) and MODE 7 (thick) select them on the Kelvin pins (decode checked); the curves, injection and retention are bench steps on the source-measure unit |
-| `p10_charplan` | characterisation plan | every bench row of expected.json (via chains, antenna Id-Vg, island current, probe nodes 1 to 9) and the read sweep of both floating-gate pFETs, each with its switch path and its band; the source-measure steps are printed as bench steps on the board |
+| `p9_floating_gate` | thin and thick floating-gate pFETs, and the thin one's erase | MODE 8 (thin) and MODE 7 (thick) select them on the Kelvin pins (decode checked); the curves, injection and retention are bench steps on the source-measure unit; erase is CTRL2[5] high for a timed pulse (the pump runs only while the modulator is powered) |
+| `p10_charplan` | characterisation plan | every bench row of expected.json (via chains, antenna Id-Vg, island current, probe nodes 1 to 9) the read sweep of both floating-gate pFETs and the thin one's erase step (control wait, pump pulse, read again), each with its switch path and its band; the source-measure steps are printed as bench steps on the board |
 
 ## On the board
 

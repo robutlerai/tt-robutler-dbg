@@ -219,7 +219,7 @@ def p5_chains_combs_antenna(E, opt):
     yield ('wr', A_MODE, 0)
     st = yield ('rd', A_STATUS)
     u = yield ('uio',)
-    yield row('fg.thick_drain_flag', (st >> 4) & 1, None, None, 'flag')
+    yield row('fg.thick_drain_flag', None if st is None else (st >> 4) & 1, None, None, 'flag')
     yield row('fg.thin_drain_flag', (st >> 5) & 1, None, None, 'flag', uio4=(u >> 4) & 1)
     for dut, name in ((5, 'A_long_gate_line'), (6, 'B_short_gate_line')):
         m = dut | 1 << 4
@@ -317,21 +317,55 @@ def p8_modulator(E, opt):
 
 # ---------------------------------------------------------------------------------------------------------------- 9
 def p9_floating_gate(E, opt):
-    """Two floating-gate pFETs with the same hookup, thin oxide in the comb 8 slot (MODE.dut = 8) and thick oxide (5 V devices)
-    in the comb 7 slot (MODE.dut = 7). Each: source and well on ua[2], drain on the Kelvin pins (ua[0] force,
-    ua[1] sense), its poly gate floating and coupled to the drain by a MOS capacitor (about 0.5 to 0.9 of the gate's
-    capacitance, depending on bias). The register part selects it with the keepers off and checks the decode; the bench part
-    is the source-measure unit's: read the Id against V(drain) curve at ua[2] = 1.8 V, inject with short pulses at a raised
-    ua[2] and the drain low, read again, and repeat the read over days for retention. The island must be off while ua[2] is
-    raised above 1.8 V (ui[6] low, CTRL island enable 0): ua[2] is also the island supply."""
+    """Two floating-gate pFETs with the same read hookup, both in the comb 8 slot: thin oxide (MODE.dut = 8) and thick oxide (5 V
+    devices, MODE.dut = 7, its drain on comb 7's Kelvin net). Each: source and well on ua[2], drain on the Kelvin pins (ua[0]
+    force, ua[1] sense), its poly gate floating and coupled to the drain by a MOS capacitor. Only the thin one also has a
+    minimum thin tunnelling capacitor to the erase pump's plate (comb 7's slot holds the pump): the thick one has no
+    electrical erase and is the drift-free reference. The erase pump runs while CTRL2[5] (modulator power up) is 1: its clock CCLK is clk AND that bit inside the
+    replica, so the register part checks, at the gate level, that the replica's power-up line rises with CTRL2[5] and with no
+    other CTRL2 bit (simulation: CCLK edges counted from the netlist's own clock and power-up outputs). The bench part is the
+    source-measure unit's: read the Id against V(drain) curve at ua[2] = 1.8 V, inject with short pulses at a raised ua[2] and
+    the drain low, erase with timed pump pulses (MODE 0, CTRL2[5] = 1), read again after each, and repeat the read over days for
+    retention. The island must be off while ua[2] is raised above 1.8 V (ui[6] low, CTRL island enable 0): ua[2] is also the
+    island supply. Running the modulator (p8) also erases the gate."""
     for m, name in ((7, 'thick'), (8, 'thin')):
         v = yield ('wr', A_MODE, m)
         en = yield ('peek', 'dut_en')
         yield row('fg.select_%s' % name, hexs(v), hexs(m), v == m and (en is None or en == 1 << (m - 1)), 'code', dut_en=en)
+    yield ('wr', A_MODE, 0)
+    # the pump's clock: CCLK = clk AND rep_ui[1] (C_DIG); rep_ui[1] is CTRL2[5]. Counted over 64 clocks for CTRL2 = 0, each other
+    # writable bit alone, then bit 5 (simulation only: on the board the pump is not observable except through the erase)
+    n = 64
+    stray = []
+    for bitn in [None] + [x for x in range(11) if x != 5]:
+        yield ('wr', A_CTRL2, 0 if bitn is None else 1 << bitn)
+        e0 = yield ('peek', 'cclk_edges')
+        yield ('wait', n)
+        e1 = yield ('peek', 'cclk_edges')
+        if e0 is not None and e1 is not None and e1 != e0:
+            stray.append('bit %s: %d edges' % (bitn, e1 - e0))
+        if e0 is None:
+            stray = None
+            break
+    yield row('pump.cclk_off', 'none' if stray == [] else stray, 'no CCLK edge for CTRL2 = 0 or any single bit but 5',
+              None if stray is None else stray == [], 'edges', sim_only=True, clocks=n)
+    yield ('wr', A_CTRL2, 1 << 5)
+    e0 = yield ('peek', 'cclk_edges')
+    yield ('wait', n)
+    e1 = yield ('peek', 'cclk_edges')
+    yield ('wr', A_CTRL2, 0)
+    e2 = yield ('peek', 'cclk_edges')
+    yield ('wait', n)
+    e3 = yield ('peek', 'cclk_edges')
+    on = None if e0 is None else e1 - e0
+    yield row('pump.cclk_on', on, n, None if on is None else abs(on - n) <= 1, 'edges', sim_only=True,
+              note='CTRL2[5] = 1: one CCLK edge per clock')
+    off = None if e2 is None else e3 - e2
+    yield row('pump.cclk_stops', off, 0, None if off is None else off == 0, 'edges', sim_only=True)
     yield ('note', 'floating gate: ua[2] = 1.8 V, sweep ua[0] 0 to 1.8 V with ua[1] as the remote sense, read Id on ua[0] (the first curve gives the initial charge)')
     yield ('note', 'floating gate: injection pulses, ua[2] raised (at most 3.3 V, island off) with ua[0] held at 0 V, pulse length and count logged; read the curve again after each')
-    yield ('note', 'floating gate: retention, the same read at 1 h, 1 day and later; erase is UV on an open die only')
-    yield ('wr', A_MODE, 0)
+    yield ('note', 'floating gate: erase (thin only; the thick one has no tunnelling capacitor), MODE 0, ua[2] 1.8 V, keepers off, CTRL2[5] = 1 for a timed pulse (start with 1 ms; the pump needs about 0.1 ms), then 0; read the curve again after each (the 1 nA point moves by about -1.25 V per V of gate rise)')
+    yield ('note', 'floating gate: retention, the same read at 1 h, 1 day and later')
 
 
 # ---------------------------------------------------------------------------------------------------------------- 10
@@ -446,7 +480,10 @@ def p10_charplan(E, opt):
     cb = C['combs']
     yield ('stimulus', 'isl_powered', 0)
     base = None
-    for key, k in [(kk, mm) for kk, mm in (('mode0_baseline', 0), ('mode7_combf', 7)) if mm not in [F['mode_dut'] for F in (C.get('floating_gates') or [])]]:
+    for mm, why in (C.get('na_modes') or {}).items():
+        yield row('charplan.comb.%s.I' % ('mode7_combf' if mm == '7' else 'mode%s' % mm), 'n/a', None, None, '', step='combs', mode=int(mm), note=why)
+    for key, k in [(kk, mm) for kk, mm in (('mode0_baseline', 0), ('mode7_combf', 7)) if mm not in [F['mode_dut'] for F in (C.get('floating_gates') or [])]
+                   and str(mm) not in (C.get('na_modes') or {})]:
         yield ('wr', A_MODE, k)
         en = yield ('peek', 'dut_en')
         kp = yield ('peek', 'keeper_en')
@@ -491,6 +528,67 @@ def p10_charplan(E, opt):
         if m in (7, 8):
             yield row('charplan.comb.%s.I' % ('mode7_combf' if m == 7 else 'mode8_combn'), 'replaced by the floating gate', None, None, '',
                       step='combs', mode=m, note='this comb slot holds a floating-gate device; its leakage row is replaced by charplan.%s.Id' % tag)
+    # ---- erase (charplan.erase): the 1 nA drain-voltage point of comb 8's curve; the same wait with the pump off (no shift);
+    # one pump pulse (MODE 0, CTRL2[5] = 1) and the point again. Judged in the twin against the erase predicted from the CCLK
+    # edges the netlist delivered; recorded on silicon against the corner range for the pulse length.
+    ER = C.get('erase')
+    if ER:
+        import math
+
+        def x1n():
+            yield ('stimulus', 'ua2_V', 1.8)
+            yield ('wr', A_MODE, 8)
+            pts = []
+            for j in range(19):
+                i = yield ('smu', 'force_v_read_i', {'pin': 'ua0', 'v_V': round(0.1 * j, 1), 'sense': 'ua1', 'ua2_V': 1.8})
+                pts.append((0.1 * j, i))
+            yield ('wr', A_MODE, 0)
+            for (v0, i0), (v1, i1) in zip(pts, pts[1:]):
+                if i0 is None or i1 is None:
+                    return None
+                if abs(i0) >= 1e-9 > abs(i1):
+                    return round(v0 + (v1 - v0) * (math.log(1e-9) - math.log(abs(i0))) / (math.log(abs(i1) + 1e-30) - math.log(abs(i0))), 4)
+            return None
+        ncl = int(opt.get('erase_clocks', 10240))             # 10 ms at 1.024 MHz on the board
+        t_s = ncl / F_CLK
+        x0 = yield from x1n()
+        yield ('wr', A_CTRL2, 0)
+        yield ('wait', ncl)
+        x0b = yield from x1n()
+        sh0 = None if x0 is None or x0b is None else round(x0b - x0, 4)
+        yield row('charplan.erase.no_pump_no_shift', sh0, [-0.005, 0.005], None if sh0 is None else abs(sh0) <= 0.005, 'V', step='erase',
+                  clocks=ncl, note='the same wait with CTRL2[5] = 0: the 1 nA point stays')
+        e0 = yield ('peek', 'cclk_edges')
+        v = yield ('wr', A_CTRL2, ctrl2(power_up=1))
+        yield ('wait', ncl)
+        yield ('wr', A_CTRL2, 0)
+        e1 = yield ('peek', 'cclk_edges')
+        yield row('charplan.erase.pulse', hexs(v), hexs(ctrl2(power_up=1)), v == ctrl2(power_up=1), 'code', step='erase', mode=0,
+                  clocks=ncl, cclk_edges=None if e0 is None else e1 - e0, pins='MODE 0 (drain floats), ua[2] 1.8 V, keepers off')
+        x1 = yield from x1n()
+        sh = None if x0b is None or x1 is None else round(x1 - x0b, 4)
+        k = ER['read_shift_V_per_V']
+
+        def pred(c, t):
+            tab = ER['by_corner'][c]['dvfg_V']
+            ts = sorted((float(a), b) for a, b in tab.items())
+            te = max(t - ER['rise_s'], 1e-6)
+            for (t0, y0), (t1, y1) in zip(ts, ts[1:]):
+                if te <= t1 or (t1, y1) == ts[-1]:
+                    return y0 * math.exp((math.log(y1) - math.log(y0)) * (math.log(te) - math.log(t0)) / (math.log(t1) - math.log(t0)))
+        rng = sorted([round(k * pred('ss', t_s), 4), round(k * pred('ff', t_s), 4)])
+        if e0 is not None:                                      # the twin: the erase of the edges the netlist delivered
+            te = (e1 - e0) / F_CLK
+            want = k * pred(corner, te)
+            band = sorted([round(want * 0.8, 4), round(want * 1.2, 4)])
+            ok = None if sh is None else band[0] <= sh <= band[1]
+        else:
+            band, ok, want = rng, None, None
+        yield row('charplan.erase.shift_1nA', sh, band, ok, 'V', step='erase', mode=8, pulse_s=t_s, range_ss_ff=rng,
+                  predicted=None if want is None else round(want, 4),
+                  plate_V=ER['by_corner'].get(corner, ER['by_corner']['tt'])['plate_V'], pins='ua2 1.8 V, ua0 force, ua1 sense',
+                  note='the 1 nA drain-voltage point moves by %.2f V per V of gate rise (TCAD); recorded on silicon: the stored charge sets the rate' % k)
+        yield ('stimulus', 'ua2_V', 0.0)
     # ---- island current at rest: ua[2] 1.8 V, ui[6] low
     yield ('ui', 6, 0)
     i = yield ('smu', 'force_v_read_i', {'pin': 'ua2', 'v_V': 1.8})

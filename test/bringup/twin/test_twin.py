@@ -81,6 +81,22 @@ class Bench:
             return None
         return v.bit_length()          # 1-based index of the one bit
 
+    def island_sweep(self, v):
+        """p11: the island current the source-measure unit reads at ua[2] = v: static leakage, plus the island clock's current
+        when the gate-level isl_clk is toggling (an edge in the last 4 clocks), plus ring 16's switching current when isl_ro_en is
+        high, each the REDA SPICE prediction of the corner (island_sweep). Below the corner's read limit the island's outputs
+        read 0 at the core (tb isl_powered = 0), as the 1.8 V core cannot read a lower island level."""
+        S = E['island_sweep']
+        PC = S['by_corner'].get(CORNER) or S['by_corner']['tt']
+        self.t.dut.isl_powered.value = 1 if v >= PC['read_limit_V'] - 1e-9 else 0
+        pt = PC['points'].get('%.2f' % v)
+        if pt is None:
+            return None
+        from cocotb.utils import get_sim_time
+        clk_on = get_sim_time('ns') - self.t.isl_clk_last_ns < 4 * 977
+        ro = self._int('isl_ro_en') == 1
+        return (pt['I_static_A'] or 0.0) + ((pt['I_clk_A'] or 0.0) if clk_on else 0.0) + ((pt['I_dyn_A'] or 0.0) if ro else 0.0)
+
     def reading(self, what, a):
         dut = self._int('dut_en')
         pe = self._int('probe_en')
@@ -137,6 +153,8 @@ class Bench:
                 i = self.C['combs'][key]['by_corner_A'].get(CORNER, self.C['combs'][key]['by_corner_A']['tt'])
                 return i + (1e-4 if kp == 1 else 0.0)   # a keeper on sinks the forced 1.8 V: far above any leakage
             return None
+        if what == 'force_v_read_i' and a.get('pin') == 'ua2' and a.get('p11'):
+            return self.island_sweep(a['v_V'])
         if what == 'force_v_read_i' and a.get('pin') == 'ua2':
             if (self.t.ui >> 6) & 1:
                 return None                  # the plan reads the island at rest only with ui[6] low
@@ -159,6 +177,7 @@ class Twin:
         self.dut, self.ui, self.running, self.trace = dut, 0x04, False, []
         self.replica = None
         self.bench = Bench(self)
+        self.isl_clk_last_ns = -1e18   # p11: the time of the gate-level isl_clk's last rising edge
         self.cclk_edges = 0          # E4: rising edges of CCLK = rep_clk AND rep_ui[1] (the replica's C_DIG gate), from the netlist
 
     async def _cclk(self):
@@ -178,6 +197,13 @@ class Twin:
                 await Timer(CLK_PS - CLK_PS // 2, unit='ps')
             else:
                 await Timer(CLK_PS, unit='ps')
+
+    async def _islclk(self):
+        from cocotb.triggers import RisingEdge
+        from cocotb.utils import get_sim_time
+        while True:
+            await RisingEdge(self.dut.isl_clk)
+            self.isl_clk_last_ns = get_sim_time('ns')
 
     async def step(self, n):
         for _ in range(n):
@@ -209,6 +235,7 @@ class Twin:
         await Timer(5, unit='ns')
         self.running = True
         cocotb.start_soon(self._clock())
+        cocotb.start_soon(self._islclk())
         cocotb.start_soon(self._cclk())
         await self.wait(5)
         d.rst_n.value = 1
@@ -436,3 +463,8 @@ async def p9_floating_gate(dut):
 @cocotb.test()
 async def p10_charplan(dut):
     await run_program(dut, 'p10_charplan', corner=CORNER, erase_clocks=int(os.environ.get('ERASE_CLOCKS') or 2048))
+
+
+@cocotb.test()
+async def p11_island_sweep(dut):
+    await run_program(dut, 'p11_island_sweep', corner=CORNER, gate=int(os.environ.get('RING_GATE') or 1024))

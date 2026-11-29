@@ -23,6 +23,7 @@ with its answer (`twin/results/<program>.<corner>.json`); `board.py` compares it
 | `p8_modulator` | delta-sigma modulator | power up, capture `uo[3]` on the rising edges of `uo[4]`, density of ones inside the band for the `ua[3]` voltage applied |
 | `p9_floating_gate` | thin and thick floating-gate pFETs, and the thin one's erase | MODE 8 (thin) and MODE 7 (thick) select them on the Kelvin pins (decode checked); the curves, injection and retention are bench steps on the source-measure unit; erase is CTRL2[5] high for a timed pulse (the pump runs only while the modulator is powered) |
 | `p10_charplan` | characterisation plan | every bench row of expected.json (via chains, antenna Id-Vg, island current, probe nodes 1 to 9) the read sweep of both floating-gate pFETs and the thin one's erase step (control wait, pump pulse, read again), each with its switch path and its band; the source-measure steps are printed as bench steps on the board |
+| `p11_island_sweep` | supply island below 1.8 V | `ua[2]` stepped down in 50 mV: the island chain and ring 16 read by the core down to the read limit (predicted 0.90 V), then only the island current on `ua[2]` (ring on and off with the board clock stopped, clock running, island off), with ring 16's frequency inferred from its current down to 0.10 V; before any floating-gate programming or erase |
 
 ## On the board
 

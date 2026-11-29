@@ -155,6 +155,19 @@ square; the kit's low and high corners give 55 to 96 kOhm, the taps add about 0.
 n-well/substrate junction under the bar is reverse biased along it, so R rises with the voltage (an estimated 10 to 30 % by
 1.5 V), which gives the doping near the junction.
 
+**Island supply sweep (`p11_island_sweep`), before any floating-gate programming or erase.** MODE 0 with the keepers off
+(MODE 7 and 8 add a floating-gate pFET whose source and well are `ua[2]`), CTRL2 = 0 (modulator and erase pump off), `ui[6]`
+high. Step `ua[2]` down from 1.8 V in 50 mV steps. The island has no level shifters, so the 1.8 V core reads it only while the
+island chain passes a 1 and a 0 (STATUS[7]) and ring 16 is counted: the prediction is down to 0.90 V at every corner (0.85 V
+optimistic), set by the core receivers' input threshold. At every step, read the island current with ring 16 on and off with
+the board clock stopped (the island's clock, `clk` / 2, would swamp the ring's current below about 0.9 V), averaging the two
+clock phases, then with the clock running and with the island off. Where f is still counted, C_eff = (I_on - I_off) / (f x V):
+321 fF at 1.8 V (simulation). Below the read limit only the currents remain, and f = (I_on - I_off) / (C_eff(1.8 V) x V). C_eff
+falls to about 250 fF at low voltage, so that f reads 13 % low at 0.9 V and 20 to 23 % low below 0.6 V. The inference stops
+where the ring's current falls under 5 % of the leakage: about 0.45 / 0.35 / 0.25 V at ss / tt / ff. REDA SPICE of the
+layout's island netlist predicts, at tt: ring 16 at 211 MHz (1.8 V), 7.5 MHz (0.9 V), 102 kHz (0.6 V), 620 Hz (0.35 V); island
+leakage 3.0 nA at 1.8 V falling to 0.46 nA at 0.35 V. The full table per corner is `island_sweep` in expected_values.json.
+
 **Floating-gate pFETs, expected curves (thin-oxide device, MODE 8, first).** SPICE (ngspice 45, sky130 corner models, 25 C) of the Kelvin switch and the
 device on the tile's LVS netlist, `ua[2]` = 1.8 V, `ua[0]` ramped 0 to 1.8 V in 1 ms, the stored charge set as the gate
 voltage with `ua[0]` at 0 V. The coupling of the drain to the gate is about 0.5 at a high gate voltage and about 0.9 at a
@@ -228,6 +241,7 @@ SDF of each corner (with wire delays; each ring's arcs as the ring prediction ta
 | `p8_modulator_0.75V` | PASS (2 of 2 checks) | PASS (2 of 2 checks) | PASS (2 of 2 checks) |
 | `p9_floating_gate` | PASS (5 of 5 checks) | PASS (5 of 5 checks) | PASS (5 of 5 checks) |
 | `p10_charplan` | PASS (94 of 94 checks, 31 recorded) | PASS (85 of 85 checks, 40 recorded) | PASS (94 of 94 checks, 31 recorded) |
+| `p11_island_sweep` | PASS (37 of 37 checks, 89 recorded) | PASS (34 of 34 checks, 92 recorded) | PASS (39 of 39 checks, 87 recorded) |
 
 The twin uses the sign-off SDF with its wire delays and with each ring's arcs as the ring prediction takes them (two cut timing runs; the plain SDF lacks the ring enable gate's feedback arc, which the timing constraints disable to break the loop). Every ring then runs within 1.3 % of its static-timing value at tt, and at ss and ff on that corner's band edge within two counts of the 1,024-clock window, so the twin judges each ring against its own corner's static-timing value within two count steps; on the board, with no corner, the band is the verdict. Every ring oscillates at every corner, and with no ring selected COUNT stays 0.
 

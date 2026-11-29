@@ -615,6 +615,153 @@ def p10_charplan(E, opt):
     yield ('wr', A_CTRL2, 0)
 
 
+# ---------------------------------------------------------------------------------------------------------------- 11
+def p11_island_sweep(E, opt):
+    """Supply island subthreshold sweep on ua[2] (64-flop chain, 65-stage ring 16 with its /16 divider; no level shifters: the
+    1.8 V core reads the island's outputs directly). Conditions: MODE 0 with the keepers off (MODE 7 and 8 add a floating-gate pFET,
+    whose source and well are ua[2]), CTRL2 = 0 (the modulator off; E4: the erase pump off), the island's inputs driven from the
+    core (ui[6] high; they go into gates only), and before any floating-gate injection or erase. Function region: from 1.8 V
+    down in 50 mV steps, the chain passes a 1 and a 0 (STATUS[7]) and ring 16 is counted; the first step where either fails ends
+    it, and the last good step is the read limit. At every step the source-measure unit reads the island current with the ring
+    on and off with the board clock stopped (the island's own clock, clk / 2, runs whenever the island is on and below about
+    0.6 V would swamp the ring 100 to 10,000 times; the ring enable is a register and stays on), each averaged over the island
+    clock's two frozen phases, then with the clock running (I_clock) and with the island off (static);
+    C_eff = (I_on - I_off) / (f x V). Below the read limit, down to 0.10 V, only the currents: f is inferred as
+    (I_on - I_off) / (C_eff(1.8 V) x V), with the predicted change of C_eff with V as its error bar
+    (expected_values.json island_sweep, REDA SPICE of the layout's island netlist)."""
+    S = E['island_sweep']
+    corner = opt.get('corner')
+    PC = S['by_corner'].get(corner or 'tt')
+    gate = opt.get('gate', 65535)
+    k = E['rings']['16']['div_k']
+    step = S['step_V']
+
+    def band(key, v):
+        vals = [S['by_corner'][c]['points'].get('%.2f' % v, {}).get(key) for c in ('ss', 'tt', 'ff')]
+        vals = [x for x in vals if x is not None]
+        return [min(vals), max(vals)] if vals else None
+
+    def smu(v):
+        return ('smu', 'force_v_read_i', {'pin': 'ua2', 'v_V': v, 'compliance_A': 1e-3, 'p11': True})
+
+    # ---- conditions
+    yield ('wr', A_MODE, 0)
+    en = yield ('peek', 'dut_en')
+    kp = yield ('peek', 'keeper_en')
+    yield row('island_sweep.conditions.mode0_keepers_off', None if en is None else '0x%02X/keeper %s' % (en, kp), '0x00/keeper 0',
+              None if en is None else (en == 0 and kp == 0), 'enables', sim_only=True,
+              note='MODE 7 or 8 would add a floating-gate pFET (source and well on ua[2]) to the island current')
+    yield ('wr', A_CTRL2, 0)
+    c2 = yield ('rd', A_CTRL2)
+    yield row('island_sweep.conditions.modulator_off', hexs(c2), '0x0000', None if c2 is None else c2 == 0, 'code',
+              note='CTRL2[5] = 0: the modulator off (E4: the erase pump off)')
+    yield ('ui', 6, 1)
+    yield ('note', 'p11 runs before any floating-gate injection or erase; island inputs come from the 1.8 V core (gates only)')
+
+    def frozen(v):
+        # the island's clock (clk / 2, made in the core whenever the island is on) toggles the island's clock tree: below about
+        # 0.6 V its current is 100 to 10,000 times ring 16's. Ring 16 needs the island on, so the board clock is STOPPED for the
+        # reading (the ring enable is a register and stays on), read in both frozen phases of the island clock and averaged
+        yield ('clk_stop',)
+        yield ('wait', 8)
+        a = yield smu(v)
+        yield ('clk_step', 1)
+        yield ('wait', 8)
+        b = yield smu(v)
+        yield ('clk_run',)
+        return None if a is None or b is None else 0.5 * (a + b)
+
+    def currents(v):
+        yield ('wr', A_CTRL, ctrl(ro_sel=16, div_k=k, island_en=1))
+        yield ('wait', 40)
+        i_on = yield from frozen(v)
+        yield ('wr', A_CTRL, ctrl(island_en=1))
+        yield ('wait', 40)
+        i_clk = yield smu(v)                  # the island clock running, ring off
+        i_off = yield from frozen(v)
+        yield ('wr', A_CTRL, ctrl())
+        yield ('wait', 40)
+        i_st = yield smu(v)
+        return i_on, i_off, i_st, i_clk
+
+    # ---- function region
+    nf = int(round((1.8 - S['func_stop_V']) / step))
+    last_ok, ceff18 = None, None
+    for j in range(nf + 1):
+        v = round(1.8 - step * j, 2)
+        yield smu(v)
+        yield ('wr', A_CTRL2, ctrl2(chain_src=1))
+        yield ('wr', A_CTRL, ctrl(island_en=1))
+        yield ('wait', 2 * 64 + 20)
+        st1 = yield ('rd', A_STATUS)
+        yield ('wr', A_CTRL2, ctrl2(chain_src=0))
+        yield ('wait', 2 * 64 + 20)
+        st0 = yield ('rd', A_STATUS)
+        yield ('wr', A_CTRL2, 0)
+        chain_ok = None if st1 is None or st0 is None else ((st1 >> 7) & 1 == 1 and (st0 >> 7) & 1 == 0)
+        yield ('wr', A_CTRL, ctrl(cnt_clear=1))
+        yield ('wr', A_GATE, gate)
+        yield ('wr', A_CTRL, ctrl(ro_sel=16, div_k=k, island_en=1))
+        yield ('wait', 40)
+        yield ('wr', A_CTRL, ctrl(ro_sel=16, div_k=k, island_en=1, cnt_start=1))
+        yield ('wait', gate + 8)
+        c = yield ('rd', A_COUNT)
+        yield ('wr', A_CTRL, ctrl())
+        f = None if c is None else c * 16 * (1 << k) * F_CLK / gate
+        i_on, i_off, i_st, i_clk = yield from currents(v)
+        reads = None if chain_ok is None or c is None else bool(chain_ok and c > 0)
+        pred = v >= PC['read_limit_V'] - 1e-9
+        yield row('island_sweep.func.%.2fV' % v, None if reads is None else {'chain': chain_ok, 'ring16_count': c},
+                  'reads' if pred else 'fails', None if corner is None or reads is None else reads == pred, 'flag', step='function', v_V=v,
+                  predicted_read_limit_V=PC['read_limit_V'], note='chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted')
+        if reads:
+            yield row('island_sweep.ring16_MHz.%.2fV' % v, round(f / 1e6, 4), [round(x / 1e6, 4) for x in band('f_Hz', v)] if band('f_Hz', v) else None,
+                      None, 'MHz', step='function', v_V=v, count=c, gate=gate, note='REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing')
+            ce = None if None in (i_on, i_off) or not f else (i_on - i_off) / (f * v)
+            if v == 1.8:
+                ceff18 = ce
+            yield row('island_sweep.ceff.%.2fV' % v, ce, band('C_eff_F', v), None, 'F', step='function', v_V=v, I_on_A=i_on, I_off_A=i_off,
+                      I_static_A=i_st, I_clock_running_A=i_clk, note='I_on and I_off with the board clock stopped (both island clock phases)')
+            last_ok = v
+        else:
+            yield row('island_sweep.currents.%.2fV' % v, {'I_on_A': i_on, 'I_off_A': i_off, 'I_static_A': i_st, 'I_clock_running_A': i_clk}, None, None,
+                      'A', step='function', v_V=v)
+            break
+    yield row('island_sweep.read_limit', last_ok, PC['read_limit_V'] if corner else [S['by_corner'][c]['read_limit_V'] for c in ('ss', 'tt', 'ff')],
+              None if corner is None or last_ok is None else abs(last_ok - PC['read_limit_V']) < 1e-6, 'V', step='function',
+              note='lowest ua[2] where the 1.8 V core still reads the chain and counts ring 16 (no level shifters)')
+    # ---- below the read limit: currents only
+    v = round((last_ok if last_ok is not None else PC['read_limit_V']) - step, 2)
+    while v >= S['floor_V'] - 1e-9:
+        i_on, i_off, i_st, i_clk = yield from currents(v)
+        bs, bc = band('I_static_A', v), band('I_clk_A', v)
+        yield row('island_sweep.I_static.%.2fV' % v, i_st, bs, None, 'A', step='currents', v_V=v,
+                  note='island off: inputs low, ring stopped, chain idle (leakage)')
+        idyn = None if None in (i_on, i_off) else i_on - i_off
+        yield row('island_sweep.I_clock.%.2fV' % v, None if None in (i_clk, i_off) else i_clk - i_off, bc, None, 'A', step='currents', v_V=v,
+                  note='the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock')
+        yield row('island_sweep.I_dyn.%.2fV' % v, idyn, band('I_dyn_A', v), None, 'A', step='currents', v_V=v)
+        fi = None if idyn is None or not ceff18 else idyn / (ceff18 * v)
+        rb = S['ceff_ratio_band'].get('%.2f' % v)
+        fb = band('f_Hz', v)
+        ok = None
+        if corner and fi is not None and rb and idyn > 0:
+            # the twin: its 1.8 V C_eff comes from the gate-level ring's count (the SDF's frequency, not the supply's), so the
+            # inferred f is renormalised to the prediction's own C_eff(1.8 V) and must land inside f(V) x the predicted
+            # C_eff(V) / C_eff(1.8 V) range: this judges the step's path and arithmetic, not the silicon
+            ft = PC['points'].get('%.2f' % v, {}).get('f_Hz')
+            c18 = PC['points']['1.80'].get('C_eff_F')
+            fn = fi * ceff18 / c18 if c18 else None
+            ok = None if not ft or fn is None else ft * rb[0] * 0.98 <= fn <= ft * rb[1] * 1.02
+        yield row('island_sweep.f_inferred.%.2fV' % v, None if fi is None else round(fi, 3), fb, ok, 'Hz', step='currents', v_V=v,
+                  ceff_ratio_band=rb, note='f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band'
+                  + ('' if idyn is None or idyn > 0 else '; I_dyn not above 0: below the resolution of the subtraction'))
+        v = round(v - step, 2)
+    yield smu(1.8)
+    yield ('wr', A_CTRL, ctrl())
+    yield ('ui', 6, 0)
+
+
 PROGRAMS = [
     ('p1_registers', p1_registers),
     ('p2_rings', p2_rings),
@@ -626,4 +773,5 @@ PROGRAMS = [
     ('p8_modulator', p8_modulator),
     ('p9_floating_gate', p9_floating_gate),
     ('p10_charplan', p10_charplan),
+    ('p11_island_sweep', p11_island_sweep),
 ]

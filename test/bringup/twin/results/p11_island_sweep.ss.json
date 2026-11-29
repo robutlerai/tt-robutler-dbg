@@ -1,0 +1,11236 @@
+{
+ "program": "p11_island_sweep",
+ "corner": "ss",
+ "options": {
+  "corner": "ss",
+  "gate": 1024
+ },
+ "pass": true,
+ "rows": [
+  {
+   "name": "island_sweep.conditions.mode0_keepers_off",
+   "value": "0x00/keeper 0",
+   "expect": "0x00/keeper 0",
+   "ok": true,
+   "unit": "enables",
+   "sim_only": true,
+   "note": "MODE 8 would add the floating-gate pFET (source and well on ua[2]) to the island current"
+  },
+  {
+   "name": "island_sweep.conditions.modulator_off",
+   "value": "0x0000",
+   "expect": "0x0000",
+   "ok": true,
+   "unit": "code",
+   "note": "CTRL2[5] = 0: the modulator off (E4: the erase pump off)"
+  },
+  {
+   "name": "island_sweep.func.1.80V",
+   "value": {
+    "chain": true,
+    "ring16_count": 60
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.8,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.80V",
+   "value": 122.88,
+   "expect": [
+    145.2333,
+    305.7442
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.8,
+   "count": 60,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.80V",
+   "value": 3.761919721030275e-13,
+   "expect": [
+    3.182910832373377e-13,
+    3.221472707403234e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.8,
+   "I_on_A": 8.32103597741574e-05,
+   "I_off_A": 2.7146165213677366e-09,
+   "I_static_A": 2.7146165213677366e-09,
+   "I_clock_running_A": 5.57666700607204e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.75V",
+   "value": {
+    "chain": true,
+    "ring16_count": 60
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.75,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.75V",
+   "value": 122.88,
+   "expect": [
+    129.6377,
+    289.8952
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.75,
+   "count": 60,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.75V",
+   "value": 3.393979921137019e-13,
+   "expect": [
+    3.189203557654019e-13,
+    3.217059941694146e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.75,
+   "I_on_A": 7.298668246705206e-05,
+   "I_off_A": 2.538242921606555e-09,
+   "I_static_A": 2.538242921606555e-09,
+   "I_clock_running_A": 5.186981725880388e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.70V",
+   "value": {
+    "chain": true,
+    "ring16_count": 60
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.7,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.70V",
+   "value": 122.88,
+   "expect": [
+    120.3811,
+    275.2177
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.7,
+   "count": 60,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.70V",
+   "value": 3.14431523398831e-13,
+   "expect": [
+    3.1872616367657854e-13,
+    3.209586901776765e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.7,
+   "I_on_A": 6.568588013771288e-05,
+   "I_off_A": 2.3926257906809987e-09,
+   "I_static_A": 2.3926257906809987e-09,
+   "I_clock_running_A": 4.824526799847001e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.65V",
+   "value": {
+    "chain": true,
+    "ring16_count": 60
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.65,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.65V",
+   "value": 122.88,
+   "expect": [
+    111.2785,
+    260.1463
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.65,
+   "count": 60,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.65V",
+   "value": 2.895598603330891e-13,
+   "expect": [
+    3.172754593091604e-13,
+    3.197483958065925e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.65,
+   "I_on_A": 5.8711107807324375e-05,
+   "I_off_A": 2.2670050698896216e-09,
+   "I_static_A": 2.2670050698896216e-09,
+   "I_clock_running_A": 4.487399430444549e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.60V",
+   "value": {
+    "chain": true,
+    "ring16_count": 60
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.6,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.60V",
+   "value": 122.88,
+   "expect": [
+    101.8583,
+    244.2741
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.6,
+   "count": 60,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.60V",
+   "value": 2.6371084558024053e-13,
+   "expect": [
+    3.1608269687832316e-13,
+    3.181360457436675e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.6,
+   "I_on_A": 5.1849820957992794e-05,
+   "I_off_A": 2.1590301528700857e-09,
+   "I_static_A": 2.1590301528700857e-09,
+   "I_clock_running_A": 4.173829783470715e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.55V",
+   "value": {
+    "chain": true,
+    "ring16_count": 61
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.55,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.55V",
+   "value": 124.928,
+   "expect": [
+    91.6576,
+    228.0767
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.55,
+   "count": 61,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.55V",
+   "value": 2.334030467929619e-13,
+   "expect": [
+    3.1419357023312256e-13,
+    3.181251556965047e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.55,
+   "I_on_A": 4.519785764187473e-05,
+   "I_off_A": 2.0651057604630427e-09,
+   "I_static_A": 2.0651057604630427e-09,
+   "I_clock_running_A": 3.882171696862157e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.50V",
+   "value": {
+    "chain": true,
+    "ring16_count": 61
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.5,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.50V",
+   "value": 124.928,
+   "expect": [
+    82.3106,
+    211.3879
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.5,
+   "count": 61,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.50V",
+   "value": 2.0863564411279987e-13,
+   "expect": [
+    3.131665931770183e-13,
+    3.166595471501949e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.5,
+   "I_on_A": 3.9098632205357635e-05,
+   "I_off_A": 1.9815837718383433e-09,
+   "I_static_A": 1.9815837718383433e-09,
+   "I_clock_running_A": 3.6108940387562276e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.45V",
+   "value": {
+    "chain": true,
+    "ring16_count": 61
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.45,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.45V",
+   "value": 124.928,
+   "expect": [
+    72.7426,
+    194.665
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.45,
+   "count": 61,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.45V",
+   "value": 1.8376093890048115e-13,
+   "expect": [
+    3.1147319599878325e-13,
+    3.1559075383885717e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.45,
+   "I_on_A": 3.328938640200487e-05,
+   "I_off_A": 1.9008683138696994e-09,
+   "I_static_A": 1.9008683138696994e-09,
+   "I_clock_running_A": 3.5022601659626094e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.40V",
+   "value": {
+    "chain": true,
+    "ring16_count": 61
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.4,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.40V",
+   "value": 124.928,
+   "expect": [
+    63.8212,
+    177.2372
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.4,
+   "count": 61,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.40V",
+   "value": 1.600570385810776e-13,
+   "expect": [
+    3.1060700273967415e-13,
+    3.133067398930544e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.4,
+   "I_on_A": 2.799567580116513e-05,
+   "I_off_A": 1.827798965520164e-09,
+   "I_static_A": 1.827798965520164e-09,
+   "I_clock_running_A": 3.396894547011794e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.35V",
+   "value": {
+    "chain": true,
+    "ring16_count": 61
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.35,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.35V",
+   "value": 124.928,
+   "expect": [
+    54.3892,
+    160.0005
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.35,
+   "count": 61,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.35V",
+   "value": 1.3657129705850935e-13,
+   "expect": [
+    3.086133850579547e-13,
+    3.1369440695455055e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.35,
+   "I_on_A": 2.303488872535838e-05,
+   "I_off_A": 1.7570768090149207e-09,
+   "I_static_A": 1.7570768090149207e-09,
+   "I_clock_running_A": 3.2946988563732173e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.30V",
+   "value": {
+    "chain": true,
+    "ring16_count": 61
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.3,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.30V",
+   "value": 124.928,
+   "expect": [
+    45.807,
+    143.2934
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.3,
+   "count": 61,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.30V",
+   "value": 1.143656402069815e-13,
+   "expect": [
+    3.0568619654092925e-13,
+    3.119060555060352e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.3,
+   "I_on_A": 1.8575396390045395e-05,
+   "I_off_A": 1.6844803342742008e-09,
+   "I_static_A": 1.6844803342742008e-09,
+   "I_clock_running_A": 3.195577726643304e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.25V",
+   "value": {
+    "chain": true,
+    "ring16_count": 61
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.25,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.25V",
+   "value": 124.928,
+   "expect": [
+    37.2836,
+    125.6239
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.25,
+   "count": 61,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.25V",
+   "value": 9.29854975236221e-14,
+   "expect": [
+    3.050403370637006e-13,
+    3.115710664577534e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.25,
+   "I_on_A": 1.452223210360874e-05,
+   "I_off_A": 1.6168103199127365e-09,
+   "I_static_A": 1.6168103199127365e-09,
+   "I_clock_running_A": 3.0994386595501353e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.20V",
+   "value": {
+    "chain": true,
+    "ring16_count": 61
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.2,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.20V",
+   "value": 124.928,
+   "expect": [
+    29.5299,
+    108.4045
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.2,
+   "count": 61,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.20V",
+   "value": 7.319167802156516e-14,
+   "expect": [
+    3.032636690836954e-13,
+    3.096420385676033e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.2,
+   "I_on_A": 1.0973979682800612e-05,
+   "I_off_A": 1.5517405469008399e-09,
+   "I_static_A": 1.5517405469008399e-09,
+   "I_clock_running_A": 3.006191939635538e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.15V",
+   "value": {
+    "chain": true,
+    "ring16_count": 60
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.15,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.15V",
+   "value": 122.88,
+   "expect": [
+    22.1569,
+    91.6521
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.15,
+   "count": 60,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.15V",
+   "value": 5.560908233075119e-14,
+   "expect": [
+    3.007007092576069e-13,
+    3.084027071759895e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.15,
+   "I_on_A": 7.859711974784276e-06,
+   "I_off_A": 1.4813324611630744e-09,
+   "I_static_A": 1.4813324611630744e-09,
+   "I_clock_running_A": 2.8853667031954705e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.10V",
+   "value": {
+    "chain": true,
+    "ring16_count": 60
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.1,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.10V",
+   "value": 122.88,
+   "expect": [
+    16.1478,
+    75.3281
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.1,
+   "count": 60,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.10V",
+   "value": 3.9487140798031105e-14,
+   "expect": [
+    2.994598868635253e-13,
+    3.0356476045929584e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.1,
+   "I_on_A": 5.33881493725227e-06,
+   "I_off_A": 1.417089864001942e-09,
+   "I_static_A": 1.417089864001942e-09,
+   "I_clock_running_A": 2.769397689529582e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.05V",
+   "value": {
+    "chain": true,
+    "ring16_count": 60
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.05,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.05V",
+   "value": 122.88,
+   "expect": [
+    11.1724,
+    59.7639
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.05,
+   "count": 60,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.05V",
+   "value": 2.6234105208803585e-14,
+   "expect": [
+    2.8853702068660773e-13,
+    2.9904386093249705e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.05,
+   "I_on_A": 3.3861819624356382e-06,
+   "I_off_A": 1.3527719749645382e-09,
+   "I_static_A": 1.3527719749645382e-09,
+   "I_clock_running_A": 2.65808971673442e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.1.00V",
+   "value": {
+    "chain": true,
+    "ring16_count": 60
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 1.0,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.1.00V",
+   "value": 122.88,
+   "expect": [
+    6.8709,
+    44.4915
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 1.0,
+   "count": 60,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.1.00V",
+   "value": 1.603571862803006e-14,
+   "expect": [
+    2.848099654813178e-13,
+    2.968071422031318e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 1.0,
+   "I_on_A": 1.9717531615403055e-06,
+   "I_off_A": 1.2840565279719453e-09,
+   "I_static_A": 1.2840565279719453e-09,
+   "I_clock_running_A": 2.516658184224399e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.0.95V",
+   "value": {
+    "chain": true,
+    "ring16_count": 60
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 0.95,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.0.95V",
+   "value": 122.88,
+   "expect": [
+    3.8009,
+    32.3458
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 0.95,
+   "count": 60,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.0.95V",
+   "value": 8.71454147671947e-15,
+   "expect": [
+    2.817307883356144e-13,
+    2.9003388586575e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 0.95,
+   "I_on_A": 1.0185218561079363e-06,
+   "I_off_A": 1.221142281612425e-09,
+   "I_static_A": 1.221142281612425e-09,
+   "I_clock_running_A": 2.3827519351019896e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.0.90V",
+   "value": {
+    "chain": true,
+    "ring16_count": 60
+   },
+   "expect": "reads",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 0.9,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.ring16_MHz.0.90V",
+   "value": 122.88,
+   "expect": [
+    1.8469,
+    22.9296
+   ],
+   "ok": null,
+   "unit": "MHz",
+   "step": "function",
+   "v_V": 0.9,
+   "count": 60,
+   "gate": 1024,
+   "note": "REDA SPICE ss..ff at 27 C, wires as the 1.8 V static timing"
+  },
+  {
+   "name": "island_sweep.ceff.0.90V",
+   "value": 4.226638977512019e-15,
+   "expect": [
+    2.807078063222099e-13,
+    2.8184021783720727e-13
+   ],
+   "ok": null,
+   "unit": "F",
+   "step": "function",
+   "v_V": 0.9,
+   "I_on_A": 4.6858872253991935e-07,
+   "I_off_A": 1.1562647389101537e-09,
+   "I_static_A": 1.1562647389101537e-09,
+   "I_clock_running_A": 2.2559705643863664e-07,
+   "note": "I_on and I_off with the board clock stopped (both island clock phases)"
+  },
+  {
+   "name": "island_sweep.func.0.85V",
+   "value": {
+    "chain": false,
+    "ring16_count": 0
+   },
+   "expect": "fails",
+   "ok": true,
+   "unit": "flag",
+   "step": "function",
+   "v_V": 0.85,
+   "predicted_read_limit_V": 0.9,
+   "note": "chain 1 then 0 through 64 flops (STATUS[7]) and ring 16 counted"
+  },
+  {
+   "name": "island_sweep.currents.0.85V",
+   "value": {
+    "I_on_A": 2.075051964160929e-07,
+    "I_off_A": 1.0891276163186789e-09,
+    "I_static_A": 1.0891276163186789e-09,
+    "I_clock_running_A": 2.064091922749613e-07
+   },
+   "expect": null,
+   "ok": null,
+   "unit": "A",
+   "step": "function",
+   "v_V": 0.85
+  },
+  {
+   "name": "island_sweep.read_limit",
+   "value": 0.9,
+   "expect": 0.9,
+   "ok": true,
+   "unit": "V",
+   "step": "function",
+   "note": "lowest ua[2] where the 1.8 V core still reads the chain and counts ring 16 (no level shifters)"
+  },
+  {
+   "name": "island_sweep.I_static.0.85V",
+   "value": 1.0891276163186789e-09,
+   "expect": [
+    1.0891276163186789e-09,
+    2.341222885359894e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.85,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.85V",
+   "value": 2.0532006465864264e-07,
+   "expect": [
+    2.0532006465864264e-07,
+    2.1528038581264725e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.85,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.85V",
+   "value": 2.0641606879977422e-07,
+   "expect": [
+    2.0641606879977422e-07,
+    3.3322726576582137e-06
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.85
+  },
+  {
+   "name": "island_sweep.f_inferred.0.85V",
+   "value": 645527.954,
+   "expect": [
+    892875.8613618681,
+    14013519.136375276
+   ],
+   "ok": true,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.85,
+   "ceff_ratio_band": [
+    0.8545,
+    0.8684
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band"
+  },
+  {
+   "name": "island_sweep.I_static.0.80V",
+   "value": 1.022724879758303e-09,
+   "expect": [
+    1.022724879758303e-09,
+    2.1828264352055092e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.8,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.80V",
+   "value": 1.8783060205711466e-07,
+   "expect": [
+    1.8783060205711466e-07,
+    2.025123225565465e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.8,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.80V",
+   "value": 8.65783098783448e-08,
+   "expect": [
+    8.65783098783448e-08,
+    1.753713289305606e-06
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.8
+  },
+  {
+   "name": "island_sweep.f_inferred.0.80V",
+   "value": 287679.949,
+   "expect": [
+    408967.47534297756,
+    7963153.627242561
+   ],
+   "ok": true,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.8,
+   "ceff_ratio_band": [
+    0.8314,
+    0.8553
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band"
+  },
+  {
+   "name": "island_sweep.I_static.0.75V",
+   "value": 9.573546402610561e-10,
+   "expect": [
+    9.573546402610561e-10,
+    2.027393641722277e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.75,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.75V",
+   "value": 1.7328046663931246e-07,
+   "expect": [
+    1.7328046663931246e-07,
+    2.0063060558210684e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.75,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.75V",
+   "value": 3.5412168065755744e-08,
+   "expect": [
+    3.5412168065755744e-08,
+    8.502765249686007e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.75
+  },
+  {
+   "name": "island_sweep.f_inferred.0.75V",
+   "value": 125510.983,
+   "expect": [
+    180026.75504407054,
+    4167095.865513571
+   ],
+   "ok": true,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.75,
+   "ceff_ratio_band": [
+    0.824,
+    0.8445
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band"
+  },
+  {
+   "name": "island_sweep.I_static.0.70V",
+   "value": 8.915099660913992e-10,
+   "expect": [
+    8.915099660913992e-10,
+    1.880953164134613e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.7,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.70V",
+   "value": 5.2176050651250896e-08,
+   "expect": [
+    5.2176050651250896e-08,
+    1.7902239656428708e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.7,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.70V",
+   "value": 1.3853053128777065e-08,
+   "expect": [
+    1.3853053128777065e-08,
+    3.943509829818428e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.7
+  },
+  {
+   "name": "island_sweep.f_inferred.0.70V",
+   "value": 52606.322,
+   "expect": [
+    76292.43640394356,
+    2099821.166302292
+   ],
+   "ok": true,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.7,
+   "ceff_ratio_band": [
+    0.815,
+    0.8328
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band"
+  },
+  {
+   "name": "island_sweep.I_static.0.65V",
+   "value": 8.269620041713604e-10,
+   "expect": [
+    8.269620041713604e-10,
+    1.7359693742434777e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.65,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.65V",
+   "value": 1.5335808909708678e-08,
+   "expect": [
+    1.5335808909708678e-08,
+    1.597480187649011e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.65,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.65V",
+   "value": 5.021256458587908e-09,
+   "expect": [
+    5.021256458587908e-09,
+    1.8146526680784452e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.65
+  },
+  {
+   "name": "island_sweep.f_inferred.0.65V",
+   "value": 20534.755,
+   "expect": [
+    30023.135018276906,
+    1058109.781004812
+   ],
+   "ok": true,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.65,
+   "ceff_ratio_band": [
+    0.8026,
+    0.819
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band"
+  },
+  {
+   "name": "island_sweep.I_static.0.60V",
+   "value": 7.613531193929439e-10,
+   "expect": [
+    7.613531193929439e-10,
+    1.601146109077854e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.6,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.60V",
+   "value": 4.161337137622451e-09,
+   "expect": [
+    4.161337137622451e-09,
+    1.425480831034892e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.6,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.60V",
+   "value": 1.6684293683900622e-09,
+   "expect": [
+    1.6684293683900622e-09,
+    8.350070626203466e-08
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.6
+  },
+  {
+   "name": "island_sweep.f_inferred.0.60V",
+   "value": 7391.746,
+   "expect": [
+    10873.839457017468,
+    536036.3480710675
+   ],
+   "ok": true,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.6,
+   "ceff_ratio_band": [
+    0.7914,
+    0.8059
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band"
+  },
+  {
+   "name": "island_sweep.I_static.0.55V",
+   "value": 6.971038992166962e-10,
+   "expect": [
+    6.971038992166962e-10,
+    1.4705226320744806e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.55,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.55V",
+   "value": 1.6985998136204739e-09,
+   "expect": [
+    1.6985998136204739e-09,
+    1.2777437362313434e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.55,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.55V",
+   "value": 4.691312061617864e-10,
+   "expect": [
+    4.691312061617863e-10,
+    3.800478927061294e-08
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.55
+  },
+  {
+   "name": "island_sweep.f_inferred.0.55V",
+   "value": 2267.369,
+   "expect": [
+    3357.185998454998,
+    270152.92092872685
+   ],
+   "ok": true,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.55,
+   "ceff_ratio_band": [
+    0.7861,
+    0.7982
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band"
+  },
+  {
+   "name": "island_sweep.I_static.0.50V",
+   "value": 6.294935739896192e-10,
+   "expect": [
+    6.294935739896192e-10,
+    1.3398837954340421e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.5,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.50V",
+   "value": 5.364128674165787e-10,
+   "expect": [
+    5.364128674165787e-10,
+    1.145417154282918e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.5,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.50V",
+   "value": 1.2075406520405422e-10,
+   "expect": [
+    1.2075406520405422e-10,
+    1.6706872985621835e-08
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.5
+  },
+  {
+   "name": "island_sweep.f_inferred.0.50V",
+   "value": 641.981,
+   "expect": [
+    949.2101912605,
+    131969.39546668244
+   ],
+   "ok": true,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.5,
+   "ceff_ratio_band": [
+    0.7818,
+    0.7994
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band"
+  },
+  {
+   "name": "island_sweep.I_static.0.45V",
+   "value": 5.571271951734432e-10,
+   "expect": [
+    5.571271951734432e-10,
+    1.2186349606441155e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.45,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.45V",
+   "value": 1.0279292877885977e-11,
+   "expect": [
+    1.0279292877885977e-11,
+    1.026813674977278e-07
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.45,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.45V",
+   "value": 2.8448492497177758e-11,
+   "expect": [
+    2.8448492497177745e-11,
+    7.222409823330462e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.45
+  },
+  {
+   "name": "island_sweep.f_inferred.0.45V",
+   "value": 168.049,
+   "expect": [
+    250.5255822075855,
+    63801.81310001892
+   ],
+   "ok": true,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.45,
+   "ceff_ratio_band": [
+    0.779,
+    0.7928
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band"
+  },
+  {
+   "name": "island_sweep.I_static.0.40V",
+   "value": 4.4929174703734174e-10,
+   "expect": [
+    4.4929174703734174e-10,
+    1.1002553577024958e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.4,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.40V",
+   "value": 1.181147410139874e-10,
+   "expect": [
+    1.181147410139874e-10,
+    3.54249553989478e-08
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.4,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.40V",
+   "value": 3.00905878186056e-13,
+   "expect": [
+    3.009058781860495e-13,
+    2.4802685165784507e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.4
+  },
+  {
+   "name": "island_sweep.f_inferred.0.40V",
+   "value": 2.0,
+   "expect": [
+    60.41425081042414,
+    24789.81608744859
+   ],
+   "ok": true,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.4,
+   "ceff_ratio_band": [
+    0.0391,
+    0.7819
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band"
+  },
+  {
+   "name": "island_sweep.I_static.0.35V",
+   "value": 3.5339944714491236e-10,
+   "expect": [
+    3.5339944714491236e-10,
+    9.818493773340693e-10
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.35,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.35V",
+   "value": 2.1400704090641678e-10,
+   "expect": [
+    2.1400704090641678e-10,
+    1.1858294888805178e-08
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.35,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.35V",
+   "value": 1.5809477971267304e-12,
+   "expect": [
+    1.5809477971267304e-12,
+    8.393006816029781e-10
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.35
+  },
+  {
+   "name": "island_sweep.f_inferred.0.35V",
+   "value": 12.007,
+   "expect": [
+    15.895426862084715,
+    9631.682431537467
+   ],
+   "ok": true,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.35,
+   "ceff_ratio_band": [
+    0.7728,
+    0.8928
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band"
+  },
+  {
+   "name": "island_sweep.I_static.0.30V",
+   "value": 2.0813945505392361e-10,
+   "expect": [
+    2.0813945505392361e-10,
+    8.669550764277147e-10
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.3,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.30V",
+   "value": 3.592670329974055e-10,
+   "expect": [
+    0.0,
+    3.6468944362749802e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.3,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.30V",
+   "value": 0.0,
+   "expect": [
+    0.0,
+    2.612606031323895e-10
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.3
+  },
+  {
+   "name": "island_sweep.f_inferred.0.30V",
+   "value": 0.0,
+   "expect": [
+    186.97815583360102,
+    3512.8073842790745
+   ],
+   "ok": null,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.3,
+   "ceff_ratio_band": [
+    0.7696,
+    0.7941
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band; I_dyn not above 0: below the resolution of the subtraction"
+  },
+  {
+   "name": "island_sweep.I_static.0.25V",
+   "value": 1.6867456799109005e-10,
+   "expect": [
+    1.6867456799109005e-10,
+    7.588514901158142e-10
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.25,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.25V",
+   "value": 3.987319200602391e-10,
+   "expect": [
+    3.018679155201711e-11,
+    1.3272509569439718e-09
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.25,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.25V",
+   "value": 0.0,
+   "expect": [
+    0.0,
+    7.592935844632825e-11
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.25
+  },
+  {
+   "name": "island_sweep.f_inferred.0.25V",
+   "value": 0.0,
+   "expect": [
+    56.33602188734515,
+    1228.4197663052544
+   ],
+   "ok": null,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.25,
+   "ceff_ratio_band": [
+    0.7675,
+    0.8294
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band; I_dyn not above 0: below the resolution of the subtraction"
+  },
+  {
+   "name": "island_sweep.I_static.0.20V",
+   "value": 1.355005496240788e-10,
+   "expect": [
+    1.355005496240788e-10,
+    6.542261551447053e-10
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.2,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.20V",
+   "value": 4.3190593842725035e-10,
+   "expect": [
+    1.26156625792166e-10,
+    4.3190593842725035e-10
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.2,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.20V",
+   "value": 0.0,
+   "expect": [
+    0.0,
+    2.0748523681419885e-11
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.2
+  },
+  {
+   "name": "island_sweep.f_inferred.0.20V",
+   "value": 0.0,
+   "expect": [
+    17.509632318106785,
+    423.60521237257547
+   ],
+   "ok": null,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.2,
+   "ceff_ratio_band": [
+    0.7602,
+    0.9448
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band; I_dyn not above 0: below the resolution of the subtraction"
+  },
+  {
+   "name": "island_sweep.I_static.0.15V",
+   "value": 1.0219292804446235e-10,
+   "expect": [
+    1.0219292804446235e-10,
+    6.57770091236653e-10
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.15,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.15V",
+   "value": 4.6521356000686676e-10,
+   "expect": [
+    0.0,
+    4.6521356000686676e-10
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.15,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.15V",
+   "value": 0.0,
+   "expect": [
+    -2.320274195856266e-13,
+    4.287866435648436e-12
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.15
+  },
+  {
+   "name": "island_sweep.f_inferred.0.15V",
+   "value": 0.0,
+   "expect": [
+    5.821884189861791,
+    149.28358664647146
+   ],
+   "ok": null,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.15,
+   "ceff_ratio_band": [
+    0.5944,
+    0.5944
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band; I_dyn not above 0: below the resolution of the subtraction"
+  },
+  {
+   "name": "island_sweep.I_static.0.10V",
+   "value": 7.097269487724372e-11,
+   "expect": [
+    7.097269487724372e-11,
+    3.939732831766649e-10
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.1,
+   "note": "island off: inputs low, ring stopped, chain idle (leakage)"
+  },
+  {
+   "name": "island_sweep.I_clock.0.10V",
+   "value": 4.964337931740854e-10,
+   "expect": [
+    0.0,
+    4.964337931740854e-10
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.1,
+   "note": "the island clock (clk / 2) running, ring off, against the clock stopped: why the ring readings stop the clock"
+  },
+  {
+   "name": "island_sweep.I_dyn.0.10V",
+   "value": 0.0,
+   "expect": [
+    0.0,
+    1.4840961834516286e-12
+   ],
+   "ok": null,
+   "unit": "A",
+   "step": "currents",
+   "v_V": 0.1
+  },
+  {
+   "name": "island_sweep.f_inferred.0.10V",
+   "value": 0.0,
+   "expect": [
+    55.62489090330568,
+    55.62489090330568
+   ],
+   "ok": null,
+   "unit": "Hz",
+   "step": "currents",
+   "v_V": 0.1,
+   "ceff_ratio_band": [
+    0.8282,
+    0.8282
+   ],
+   "note": "f = I_dyn / (C_eff(1.8 V) x V); C_eff(V) / C_eff(1.8 V) is predicted in ceff_ratio_band; I_dyn not above 0: below the resolution of the subtraction"
+  }
+ ],
+ "ops": [
+  [
+   "wr",
+   [
+    8,
+    0
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "dut_en"
+   ],
+   0
+  ],
+  [
+   "peek",
+   [
+    "keeper_en"
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "rd",
+   [
+    11
+   ],
+   0
+  ],
+  [
+   "ui",
+   [
+    6,
+    1
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.7146165213677366e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   896
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   768
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   60
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   8.32103597741574e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   8.32103597741574e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.57666700607204e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.7146165213677366e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.7146165213677366e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.7146165213677366e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.538242921606555e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   60
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.298668246705206e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.298668246705206e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.186981725880388e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.538242921606555e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.538242921606555e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.538242921606555e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.3926257906809987e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   60
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   6.568588013771288e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   6.568588013771288e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.824526799847001e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.3926257906809987e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.3926257906809987e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.3926257906809987e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.2670050698896216e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   60
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.8711107807324375e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.8711107807324375e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.487399430444549e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.2670050698896216e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.2670050698896216e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.2670050698896216e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.1590301528700857e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   60
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.1849820957992794e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.1849820957992794e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.173829783470715e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.1590301528700857e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.1590301528700857e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.1590301528700857e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.0651057604630427e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   61
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.519785764187473e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.519785764187473e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.882171696862157e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.0651057604630427e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.0651057604630427e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.0651057604630427e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.9815837718383433e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   61
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.9098632205357635e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.9098632205357635e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.6108940387562276e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.9815837718383433e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.9815837718383433e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.9815837718383433e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.9008683138696994e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   61
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.328938640200487e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.328938640200487e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.5022601659626094e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.9008683138696994e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.9008683138696994e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.9008683138696994e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.827798965520164e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   61
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.799567580116513e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.799567580116513e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.396894547011794e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.827798965520164e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.827798965520164e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.827798965520164e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.7570768090149207e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   61
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.303488872535838e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.303488872535838e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.2946988563732173e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.7570768090149207e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.7570768090149207e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.7570768090149207e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6844803342742008e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   61
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.8575396390045395e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.8575396390045395e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.195577726643304e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6844803342742008e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6844803342742008e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6844803342742008e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6168103199127365e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   61
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.452223210360874e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.452223210360874e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.0994386595501353e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6168103199127365e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6168103199127365e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6168103199127365e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.5517405469008399e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   61
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0973979682800612e-05
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0973979682800612e-05
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.006191939635538e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.5517405469008399e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.5517405469008399e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.5517405469008399e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.4813324611630744e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   60
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.859711974784276e-06
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.859711974784276e-06
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.8853667031954705e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.4813324611630744e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.4813324611630744e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.4813324611630744e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.417089864001942e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   60
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.33881493725227e-06
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.33881493725227e-06
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.769397689529582e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.417089864001942e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.417089864001942e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.417089864001942e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.05,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.3527719749645382e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   60
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.05,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.3861819624356382e-06
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.05,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.3861819624356382e-06
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.05,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.65808971673442e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.05,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.3527719749645382e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.05,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.3527719749645382e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.05,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.3527719749645382e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.0,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.2840565279719453e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   60
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.0,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.9717531615403055e-06
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.0,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.9717531615403055e-06
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.0,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.516658184224399e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.0,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.2840565279719453e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.0,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.2840565279719453e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.0,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.2840565279719453e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.95,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.221142281612425e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   60
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.95,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0185218561079363e-06
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.95,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0185218561079363e-06
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.95,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.3827519351019896e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.95,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.221142281612425e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.95,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.221142281612425e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.95,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.221142281612425e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.9,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.1562647389101537e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33664
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   60
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.9,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.6858872253991935e-07
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.9,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.6858872253991935e-07
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.9,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.2559705643863664e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.9,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.1562647389101537e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.9,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.1562647389101537e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.9,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.1562647389101537e-09
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0891276163186789e-09
+  ],
+  [
+   "wr",
+   [
+    11,
+    256
+   ],
+   256
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    148
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    9
+   ],
+   33536
+  ],
+  [
+   "wr",
+   [
+    11,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    8192
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    2,
+    1024
+   ],
+   1024
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    22288
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    1032
+   ],
+   null
+  ],
+  [
+   "rd",
+   [
+    3
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.075051964160929e-07
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.075051964160929e-07
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.064091922749613e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0891276163186789e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0891276163186789e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0891276163186789e-09
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.075051964160929e-07
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.075051964160929e-07
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.064091922749613e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0891276163186789e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0891276163186789e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.85,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0891276163186789e-09
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   8.76010347581031e-08
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   8.76010347581031e-08
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.8885332693687296e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.022724879758303e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.022724879758303e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.022724879758303e-09
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.63695227060168e-08
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.63695227060168e-08
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.742378212795735e-07
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   9.573546402610561e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   9.573546402610561e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.75,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   9.573546402610561e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.4744563094868465e-08
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.4744563094868465e-08
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.3067560617342296e-08
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   8.915099660913992e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   8.915099660913992e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.7,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   8.915099660913992e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.848218462759268e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.848218462759268e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.616277091388004e-08
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   8.269620041713604e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   8.269620041713604e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.65,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   8.269620041713604e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.4297824877830062e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.4297824877830062e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.922690257015394e-09
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.613531193929439e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.613531193929439e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.6,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.613531193929439e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.1662351053784826e-09
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.1662351053784826e-09
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.39570371283717e-09
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   6.971038992166962e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   6.971038992166962e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.55,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   6.971038992166962e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.502476391936734e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.502476391936734e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.165906441406198e-09
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   6.294935739896192e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   6.294935739896192e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.5,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   6.294935739896192e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.855756876706209e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.855756876706209e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.674064880513291e-10
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.571271951734432e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.571271951734432e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.45,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.571271951734432e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.495926529155278e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.495926529155278e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.674064880513291e-10
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.4929174703734174e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.4929174703734174e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.4,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   4.4929174703734174e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.549803949420391e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.549803949420391e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.674064880513291e-10
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.5339944714491236e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.5339944714491236e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.35,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   3.5339944714491236e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.0813945505392361e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.0813945505392361e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.674064880513291e-10
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.0813945505392361e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.0813945505392361e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.3,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.0813945505392361e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6867456799109005e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6867456799109005e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.674064880513291e-10
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6867456799109005e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6867456799109005e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.25,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.6867456799109005e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.355005496240788e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.355005496240788e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.674064880513291e-10
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.355005496240788e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.355005496240788e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.2,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.355005496240788e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0219292804446235e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0219292804446235e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.674064880513291e-10
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0219292804446235e-10
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0219292804446235e-10
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.15,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   1.0219292804446235e-10
+  ],
+  [
+   "wr",
+   [
+    1,
+    18192
+   ],
+   18192
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.097269487724372e-11
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.097269487724372e-11
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    16384
+   ],
+   16384
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   5.674064880513291e-10
+  ],
+  [
+   "clk_stop",
+   [],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.097269487724372e-11
+  ],
+  [
+   "clk_step",
+   [
+    1
+   ],
+   null
+  ],
+  [
+   "wait",
+   [
+    8
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.097269487724372e-11
+  ],
+  [
+   "clk_run",
+   [],
+   null
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "wait",
+   [
+    40
+   ],
+   null
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 0.1,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   7.097269487724372e-11
+  ],
+  [
+   "smu",
+   [
+    "force_v_read_i",
+    {
+     "pin": "ua2",
+     "v_V": 1.8,
+     "compliance_A": 0.001,
+     "p11": true
+    }
+   ],
+   2.7146165213677366e-09
+  ],
+  [
+   "wr",
+   [
+    1,
+    0
+   ],
+   0
+  ],
+  [
+   "ui",
+   [
+    6,
+    0
+   ],
+   null
+  ]
+ ],
+ "conditions": "gate-level netlists of the layout, ss SDF (cell delays; interconnect delays of at most 23 ps left out), Icarus Verilog, clk 1.024 MHz, SPI at clk / 8"
+}

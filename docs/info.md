@@ -26,8 +26,8 @@ fault points at the step that made it. Everything is read through a small SPI re
   on-chip charge pump.
 - The erase charge pump: a 3-stage Dickson pump from the 1.8 V supply on 5 V (thick-oxide) devices, native nFET diodes and
   MOS capacitors of about 46 fF per stage, clocked by the modulator's comparator clock (1.024 MHz). It runs only while the
-  modulator is powered up (CTRL2[5]) and then holds the plate at about 5.5 V (simulation: 5.24 / 5.48 / 5.69 V at the ss / tt
-  / ff corners, settled within 0.1 ms); when the modulator is powered down a switch pulls the plate to about 0.1 V within
+  modulator is powered up (CTRL2[5]) and then holds the plate at about 5.5 V (simulation: 5.24 / 5.48 / 5.69 V at the ss, tt
+  and ff corners, settled within 0.1 ms); when the modulator is powered down a switch pulls the plate to about 0.1 V within
   2 us. With the plate high, electrons tunnel out of the floating gate through the thin oxide (Fowler-Nordheim), which
   raises its voltage: an electrical erase. Each erase stresses the 1.8 V oxide at 11 to 13 MV/cm, which limits the device to
   roughly 1e5 erase steps.
@@ -125,8 +125,8 @@ comparator, `uo[6]` echo, `uo[7]` `clk` / 256; `uio[0..3]` via chain ends, `uio[
    timed pulse and back down; the pump needs about 0.1 ms to reach its level, then the gate rises by about 0.1 V per 10 ms
    at 5.0 V on the plate and about 0.4 V per 10 ms at 5.5 V (device simulation of the tunnelling, from a gate at -0.5 V;
    the rate falls as the gate rises, so erase is self-limiting). Start with 1 ms pulses, read the curve after each, and
-   lengthen them while the step stays below 0.1 V: the `ua[0]` voltage where the current falls to 1 nA moves by about
-   -0.13 V per +0.1 V of gate. The plate level depends on the corner (5.2 to 5.7 V), so the step size is measured, not
+   lengthen them while the step stays below 0.1 V: the `ua[0]` voltage where the current falls to 1 nA moves by
+   about -0.13 V per +0.1 V of gate. The plate level depends on the corner (5.2 to 5.7 V), so the step size is measured, not
    assumed. Running the modulator (`p8`) erases the gate in the same way: run `p8` before the floating-gate program or read
    the curve again after it. `ua[2]` is also the island supply: keep `ui[6]` low and the island enable bit clear while it is above
    1.8 V. Both devices share `ua[2]`, so a pulse programs the one whose drain is held at 0 V through its switch (MODE 7 or 8)

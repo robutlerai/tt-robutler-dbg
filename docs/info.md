@@ -208,7 +208,7 @@ except the Tiny Tapeout precheck, which is Tiny Tapeout's own.
 
 | Check | Result |
 |---|---|
-| Tiny Tapeout precheck (tt-support-tools af6a6018 and the shuttle's 7d2d2ef5, and the GitHub action) | pass: 17 checks, 0 failures, 0 errors; Magic full DRC count 0 |
+| Tiny Tapeout precheck (tt-support-tools 41dbb514 and the shuttle's 7d2d2ef5, and the GitHub action) | pass: 17 checks, 0 failures, 0 errors; Magic full DRC count 0; Magic GDS read of the tile with no errors |
 | DRC | 0 findings, with certificate replay accepted (445 of 456 rules judged) |
 | LVS | match, certificate accepted: 18,819 layout devices, 9,628 nets, including the island supply, the three floating gates and the erase pump |
 | Antenna | 0 violations; the floating gate of nFET A carries a met3 line at about 92 % of the antenna limit by design |
@@ -287,3 +287,35 @@ The twin uses the sign-off SDF with its wire delays and with each ring's arcs as
 ![layout](images/layout.png)
 
 *Layout of the 2x2 tile (334.88 x 225.76 um), all layers, rendered with KLayout from gds/tt_um_robutler_dbg.gds.*
+
+## Simulation (REDA)
+
+Every plot in this section is simulation, not silicon. Each one is drawn from the output of a REDA run: REDA SPICE (reda-spice b9 driving ngspice-45 with the sky130A kit) for the analog parts, and REDA COCO1 (Icarus Verilog and cocotb, run by REDA) for the gate-level digital. "Layout reference netlist" means the netlist the tile's layout is LVS-matched against; "schematic" means a netlist without layout parasitics.
+
+![floating-gate read family](images/sim-fg-read.svg)
+
+*Simulation, not silicon. Thin floating-gate pFET read (MODE 8, keepers off, `ua[2]` = 1.8 V, `ua[0]` ramped 0 to 1.8 V): current out of `ua[0]` at stored gate voltages 0, 0.3, 0.6, 0.9 and 1.2 V. REDA SPICE, sky130A ss / tt / ff, 25 C, layout reference netlist (Kelvin switch, comb 8 and the erase pump with the pump off). The kit has no injection model: a programmed gate is set as its voltage. The table in the floating-gate section comes from the same runs.*
+
+![erase pump](images/sim-erase-pump.svg)
+
+*Simulation, not silicon. Erase pump: CCLK at 1.024 MHz with PD low for 150 us, then CCLK stopped and PD high; `ua[2]` = 0 V, thin floating gate starting at 1.0 V. REDA SPICE, sky130A ss / tt / ff, 27 C, layout reference netlist (erase pump and comb 8). The tunnelling plate settles at 5.21 / 5.45 / 5.67 V and discharges to about 0.12 V. The gate follows the plate by coupling only (+0.12 V while pumped, 0.96 V after): the kit has no tunnelling current, so the charge an erase removes is not in this run.*
+
+![n-well resistor](images/sim-nwell-resistor.svg)
+
+*Simulation, not silicon. N-well resistor through the Kelvin switch (MODE 4): current forced into `ua[0]`, `ua[1]` and the low side (PROBE 14) read at high impedance. REDA SPICE, 27 C, layout reference netlist (Kelvin switch and sheet-resistor cell), kit sections ll / tt / hh (low, typical and high resistor cards with typical transistors): 59.2 / 74.8 / 91.2 kOhm. The card has no voltage coefficient, so the rise with voltage described in the sheet-resistor section is what the measurement adds. The force path drops at most 19 mV at 16 uA and is not in the Kelvin reading.*
+
+![island supply sweep](images/sim-island-sweep.svg)
+
+*Simulation, not silicon. Island supply sweep (`p11_island_sweep` conditions): ring 16 frequency (left) and island leakage with the ring off and the clock stopped (right) against `ua[2]`; the dotted line is the core read limit. REDA SPICE, sky130A ss / tt / ff, 27 C, the layout's gate-level island netlist with the standard-cell transistor netlists; ring nets carry 1.06 fF of wire each and other wires are not modelled.*
+
+![probe multiplexer](images/sim-probe-mux.svg)
+
+*Simulation, not silicon. Probe multiplexer channel 1 on, 1 uA drawn out of PROBE, input swept 0 to 1.8 V. REDA SPICE, sky130A ss / tt / ff, 27 C, layout reference netlist (probe multiplexer cell). On-resistance is 0.3 kOhm at 0 V and 0.7 to 0.9 kOhm at 1.8 V, with a peak near 1 V where both halves of the switch are weak: 2.5 / 5.7 / 17 kOhm at ff / tt / ss. Read the probes with a high-impedance meter.*
+
+![modulator loop and bitstreams](images/sim-modulator.svg)
+
+*Simulation, not silicon. Delta-sigma modulator at `ua[3]` = 0.75 V and 1.05 V, clk 1.024 MHz. Top and middle: integrator output and bits, REDA SPICE, sky130A tt, 27 C, 1.8 V, schematic netlist. Bottom: the density of ones from clock 12, the count `p8_modulator` makes, for the schematic run (grey) and for the post-layout bitstream (extracted capacitance only) as the gate-level netlist of the layout delivers it on `uo[3]` (green; REDA COCO1 with the ss, tt and ff SDF, the same bits at every corner). Shaded: the expected bands.*
+
+![control sequencer](images/sim-sequencer.svg)
+
+*Simulation, not silicon. One counted window: the SPI write of CTRL (ring 2, divider k = 2, count start) after GATE = 24, then the window and the count. REDA COCO1, gate-level netlist of the layout with the tt SDF (cell delays; interconnect delays of at most 23 ps left out), clk 1.024 MHz, SPI at clk / 8. The window lasts 24 clocks, COUNT reaches 7 and STATUS reads count done. The ring itself on `uo[1]` toggles faster than this plot resolves and is not drawn.*

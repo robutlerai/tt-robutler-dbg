@@ -203,24 +203,39 @@ microcontroller for SPI and the counters.
 
 ## Results
 
-Designed with REDA on Robutler (https://robutler.ai). Layout, routing, extraction and sign-off below are REDA's, on sky130A,
+Designed with REDA on Robutler (https://robutler.ai). Layout, routing and extraction below are REDA's, on sky130A,
 except the Tiny Tapeout precheck, which is Tiny Tapeout's own.
 
 | Check | Result |
 |---|---|
 | Tiny Tapeout precheck (tt-support-tools 41dbb514 and the shuttle's 7d2d2ef5, and the GitHub action) | pass: 17 checks, 0 failures, 0 errors; Magic full DRC count 0; Magic GDS read of the tile with no errors |
 | DRC | 0 findings, with certificate replay accepted (445 of 456 rules judged) |
-| LVS | match, certificate accepted: 18,819 layout devices, 9,628 nets, including the island supply, the three floating gates and the erase pump |
+| LVS | The stored record of the submitted layout is not a match. By our reading, not yet proven, the cause is a marker layer that was removed before submission: without it, one resistor isn't read as a device and its two ends read as one net. Checked again: apart from that marker the submitted file equals the version before it, and the resistor's two ends touch nowhere in metal, contacts, polysilicon or diffusion. For the layout before that change a match with 18,819 devices and 9,628 nets was published; no record of that run is available |
 | Antenna | 0 violations; the floating gate of nFET A carries a met3 line at about 92 % of the antenna limit by design |
-| Static timing of the two digital blocks (core and supply island), with signal integrity | met at ss, tt and ff; worst hold +16.3 ps (core) and +12.1 ps (island), both at ff |
+| Static timing of the two digital blocks (core and supply island), three corners, with crosstalk; 0.25 ns uncertainty and a 5 % margin are taken off; inputs change at any moment of the first 20 ns after the clock edge | By our timer's figures setup keeps our limit at all three corners. **Hold between flip-flops in the core misses it by 0.031 ns in our calculation at the fast corner (-40 °C, 1.95 V); the miss can be larger. The 7 ends found to miss are scan inputs, used only in the scan test; others are not judged.** See "When to change the inputs". |
 | Gate-level simulation of the digital blocks with extracted delays (SDF) | cocotb 8 of 8 tests pass at tt, ss and ff |
 | RTL simulation | cocotb 9 of 9 tests pass |
 | Delta-sigma modulator, post-layout (tt, capacitance extraction) | bit density 0.660 at 1.05 V and 0.340 at 0.75 V input, equal to the schematic; clean start on the supply ramp |
 
-The analog top is checked by LVS and the post-layout modulator simulation, not by gate-level simulation. Extraction is
-capacitance only, so timing and modulator results do not include wire resistance. The ss side of the probe-voltage bands is
+The analog top isn't part of the gate-level simulation. Its modulator was simulated after layout; the comparison of the layout with
+the schematic is open, see LVS above. The
+modulator results do not include wire resistance. The ss side of the probe-voltage bands is
 not judged, and the supply taps (PROBE 10 to 13) have no expected value. The expected values for the other structures are in
 expected.json (sha256 above). Its comb 7 and comb 8 rows describe the two combs that the erase pump and the floating-gate pFETs replaced and do not apply.
+
+### When to change the inputs
+
+Do not change `ui[3]` or `ui[5]` while the clock runs, except near its falling edge. The supplied scan test stops the clock, sets a pin and then steps the clock.
+
+An input that changes at the clock edge may be read one clock later, and inputs changed together may then be read in different clocks. Releasing the reset close to a clock edge was not judged for the divider's flip-flops, which run on the rings' own clocks.
+
+Hold between flip-flops is not judged for the uses of the supplied programs. Where wires couple, our timing program can make hold look better than it is; a circuit simulation of single stages showed this also for ordinary wires. That is not a finding against the tile. Crosstalk from the running rings is not judged either.
+
+The figures come from our own timing program and the submitted layout. No chip has been measured. A miss here means that our own limit isn't kept, not that a chip fails. Where hold does fail, a register can take a wrong value; nothing is damaged, and a slower clock doesn't help.
+
+Crosstalk can be larger than stated. Between crossing wires our extraction can give less than half of the coupling that an exact field calculation gives, and only about a fifth where a crossing stands alone; how much that adds up to on this tile isn't known. With all coupling doubled, hold is missed at the fast corner when the pins change near the falling edge and in the free-running use, by 0.206 ns or more. The scan test and the island were not run that way.
+
+At the fast corner between 49 and 484 of about 7,000 cases in the core, and 15 of 558 in the island, exceed the limit for disturbance pulses, in a check that isn't calibrated.
 
 ### Bring-up programs in simulation
 

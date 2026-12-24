@@ -48,7 +48,7 @@ judges each corner against that corner's own static-timing value within two coun
 | 15 routed_inv4_b | 9 | 860 | 481 .. 1258 | 868 | 483 | 1262 |
 | 16 island_inverter_ring | 7 | 216 | 124 .. 320 | 217 | 125 | 322 |
 
-The twin uses the sign-off SDF with its wire delays and with each ring's arcs as the ring prediction takes them (two cut timing runs; the plain SDF lacks the ring enable gate's feedback arc, which the timing constraints disable to break the loop). Every ring then runs within 1.3 % of its static-timing value at tt, and at ss and ff on that corner's band edge within two counts of the 1,024-clock window, so the twin judges each ring against its own corner's static-timing value within two count steps; on the board, with no corner, the band is the verdict. Every ring oscillates at every corner, and with no ring selected COUNT stays 0.
+The twin uses the SDF of each corner with its wire delays and with each ring's arcs as the ring prediction takes them (two cut timing runs; the plain SDF lacks the ring enable gate's feedback arc, which the timing constraints disable to break the loop). Every ring then runs within 1.3 % of its static-timing value at tt, and at ss and ff on that corner's band edge within two counts of the 1,024-clock window, so the twin judges each ring against its own corner's static-timing value within two count steps; on the board, with no corner, the band is the verdict. Every ring oscillates at every corner, and with no ring selected COUNT stays 0.
 
 ## Modulator
 

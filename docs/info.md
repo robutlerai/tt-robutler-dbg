@@ -209,7 +209,7 @@ except the Tiny Tapeout precheck, which is Tiny Tapeout's own.
 | Check | Result |
 |---|---|
 | Tiny Tapeout precheck (tt-support-tools 41dbb514 and the shuttle's 7d2d2ef5, and the GitHub action) | pass: 17 checks, 0 failures, 0 errors; Magic full DRC count 0; Magic GDS read of the tile with no errors |
-| DRC | 0 findings, with certificate replay accepted (445 of 456 rules judged) |
+| DRC | 0 findings, with certificate replay accepted. How many of the rules were judged isn't on record |
 | LVS | The stored record of the submitted layout is not a match. By our reading, not yet proven, the cause is a marker layer that was removed before submission: without it, one resistor isn't read as a device and its two ends read as one net. Checked again: apart from that marker the submitted file equals the version before it, and the resistor's two ends touch nowhere in metal, contacts, polysilicon or diffusion. For the layout before that change a match with 18,819 devices and 9,628 nets was published; no record of that run is available |
 | Antenna | 0 violations; the floating gate of nFET A carries a met3 line at about 92 % of the antenna limit by design |
 | Static timing of the two digital blocks (core and supply island), three corners, with crosstalk; 0.25 ns uncertainty and a 5 % margin are taken off; inputs change at any moment of the first 20 ns after the clock edge | By our timer's figures setup has at least 28.358 ns to spare beyond our limit at all three corners. With crosstalk our timer isn't proven to be on the safe side, so setup isn't judged. **Hold between flip-flops in the core misses it by 0.031 ns in our calculation at the fast corner (-40 °C, 1.95 V); the miss can be larger. The 7 ends found to miss are scan inputs, used only in the scan test; others are not judged.** See "When to change the inputs". |
@@ -258,7 +258,7 @@ SDF of each corner (with wire delays; each ring's arcs as the ring prediction ta
 | `p10_charplan` | PASS (94 of 94 checks, 31 recorded) | PASS (85 of 85 checks, 40 recorded) | PASS (94 of 94 checks, 31 recorded) |
 | `p11_island_sweep` | PASS (37 of 37 checks, 89 recorded) | PASS (34 of 34 checks, 92 recorded) | PASS (39 of 39 checks, 87 recorded) |
 
-The twin uses the sign-off SDF with its wire delays and with each ring's arcs as the ring prediction takes them (two cut timing runs; the plain SDF lacks the ring enable gate's feedback arc, which the timing constraints disable to break the loop). Every ring then runs within 1.3 % of its static-timing value at tt, and at ss and ff on that corner's band edge within two counts of the 1,024-clock window, so the twin judges each ring against its own corner's static-timing value within two count steps; on the board, with no corner, the band is the verdict. Every ring oscillates at every corner, and with no ring selected COUNT stays 0.
+The twin uses the SDF of each corner with its wire delays and with each ring's arcs as the ring prediction takes them (two cut timing runs; the plain SDF lacks the ring enable gate's feedback arc, which the timing constraints disable to break the loop). Every ring then runs within 1.3 % of its static-timing value at tt, and at ss and ff on that corner's band edge within two counts of the 1,024-clock window, so the twin judges each ring against its own corner's static-timing value within two count steps; on the board, with no corner, the band is the verdict. Every ring oscillates at every corner, and with no ring selected COUNT stays 0.
 
 
 ## Figures

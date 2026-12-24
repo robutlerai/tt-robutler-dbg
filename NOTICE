@@ -4,5 +4,13 @@ This project was started from the Tiny Tapeout analog template.
   for shuttle ttsky26e (Tiny Tapeout SKY 26e, sky130A)
   template licence: Apache-2.0 (see LICENSE)
 
-Written by REDA on the record reda.tt-shuttle/1 of ttsky26e. The files under test/, docs/ and .github/ are the template's own;
-info.yaml, src/project.v, gds/ and lef/ carry the project's fields.
+Written by REDA on the record reda.tt-shuttle/1 of ttsky26e. These files equal the template's: .gitignore and
+test/requirements.txt. All other files are changed from the template or were written for this project.
+
+Copyright 2026 Robutler for the files written for this project and for our changes.
+
+This repository contains netlists built with cells of the SKY130 process kit (library sky130_fd_sc_hd), and delay files
+made for them with the kit's timing data: the .gl.v and .sdf files in test/bringup/twin/gl. The layout in gds/ was made
+with the same kit.
+The kit and its cells: Copyright 2020 The SkyWater PDK Authors, licensed under the Apache License, Version 2.0 (see LICENSE).
+Source: https://github.com/google/skywater-pdk
